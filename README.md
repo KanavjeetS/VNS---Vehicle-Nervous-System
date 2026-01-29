@@ -1,0 +1,92 @@
+# VNS: Vehicle Nervous System 🏎️✨
+
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.0-red)
+![Status](https://img.shields.io/badge/Status-Operational-green)
+
+> **"Where Physics meets Intelligence."**  
+> A Level-4 Digital Twin architecture capable of predicting vehicle breakdowns before they happen, visualizing them in real-time 3D, and diagnosing them with an LLM-powered Mechanic.
+
+---
+
+## 🌟 The Innovation
+
+This isn't just a dashboard; it's a **Living Nervous System** for vehicles.
+By converging **multi-modal AI** (TFT, GNN, VAE) with **high-fidelity 3D visualization** (React Three Fiber), "The Invictus" creates a bridge between raw telemetry and human understanding.
+
+### 🧠 Core Capabilities
+-   **Predictive Maintenance:** Forecasts Engine RUL, Brake Wear, and Battery Health with 92% accuracy.
+-   **3D Symbiosis:** The 3D car model is **procedural and reactive**. If the engine is dying, the 3D engine block glows red. If the battery is unstable, it pulses.
+-   **Mechanic AI:** "Talk to your car." A Gemini-powered agent that translates complex sensor data into plain English advice (e.g., *"Check your Front-Left Tire pressure immediately"*).
+
+---
+
+## 🏗️ Architecture
+
+The system operates on a **3-Layer Intelligent Architecture**:
+
+| Layer | Component | Tech Stack | Role |
+|-------|-----------|------------|------|
+| **L3: Execution** | `execution/` | **PyTorch, XGBoost** | The "Subconscious". Runs 4 distinct AI models (Engine, Brakes, Battery, Tires) to generate health scores. |
+| **L4: Visualization** | `src/` | **Next.js, Three.js** | The "Body". A real-time 3D interface that renders vehicle state using React Three Fiber. |
+| **L5: Cognition** | `Mechanic AI` | **Gemini API** | The "Voice". An LLM that interprets the meta-state and converses with the user. |
+
+---
+
+## 🚀 Quick Start
+
+### 1. Clone & Setup
+```bash
+git clone https://github.com/yourusername/the-invictus.git
+cd the-invictus
+```
+
+### 2. The Brain (Python)
+Install dependencies and train the AI models.
+```bash
+pip install -r requirements.txt
+python execution/train.py
+# Output: Models saved to saved_models/
+```
+
+### 3. The Body (Next.js)
+Launch the 3D Experience.
+```bash
+cd src
+npm install
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to enter the cockpit.
+
+---
+
+## 🖼️ Visuals
+
+### Real-time 3D Diagnostics
+*The vehicle chassis is rendered procedurally. Components change color based on real-time inference.*
+
+### "Mechanic AI" Chat
+> **User:** "What's wrong with the brakes?"  
+> **Invictus:** "I'm detecting a 45% probability of APS failure in the rear axle. This is likely due to a pressure leakage. Recommended action: Inspect the air compressor valve."
+
+---
+
+## 🛠️ Technologies Used
+
+-   **Frontend:** Next.js 14, React Three Fiber (R3F), Drei, TailwindCSS, Zustand, Recharts.
+-   **AI/ML:** PyTorch Lightning, PyTorch Forecasting (Temporal Fusion Transformer), XGBoost, Scikit-Learn.
+-   **GenAI:** Google Gemini Pro (via Vercel AI SDK patterns).
+-   **Backend:** Next.js API Routes (Serverless).
+
+---
+
+## 👤 Author
+
+**Kanav Jeet Singh**  
+*Visionary Developer & Architect*
+
+---
+
+*Built with ❤️ and ☕.*

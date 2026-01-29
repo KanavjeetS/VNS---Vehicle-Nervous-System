@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.local
+
+# Credentials
+credentials.json
+*.key
+*.pem
+
+# Temporary files
+.tmp/
+*.tmp
+*.log
+
+# Data files (large datasets)
+*.zip
+*.tar.gz
+*.h5
+*.pkl
+*.parquet
+
+# Model checkpoints (optional - uncomment if models are too large)
+# models/*.h5
+# models/*.pt
+# models/*.pth
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

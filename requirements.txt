@@ -1,0 +1,9 @@
+torch
+torchvision
+torchaudio
+pytorch-lightning
+pytorch-forecasting
+xgboost
+pandas
+numpy
+scikit-learn
