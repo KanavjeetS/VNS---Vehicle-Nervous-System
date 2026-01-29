@@ -31,7 +31,35 @@ The system operates on a **3-Layer Intelligent Architecture**:
 |-------|-----------|------------|------|
 | **L3: Execution** | `execution/` | **PyTorch, XGBoost** | The "Subconscious". Runs 4 distinct AI models (Engine, Brakes, Battery, Tires) to generate health scores. |
 | **L4: Visualization** | `src/` | **Next.js, Three.js** | The "Body". A real-time 3D interface that renders vehicle state using React Three Fiber. |
-| **L5: Cognition** | `Mechanic AI` | **Gemini API** | The "Voice". An LLM that interprets the meta-state and converses with the user. |
+
+---
+
+## 📂 Project Structure
+
+```bash
+VNS-Vehicle-Nervous-System/
+├── 📂 directives/       # Standard Operating Procedures (SOPs)
+├── 📂 execution/        # ML Training & Inference Scripts (PyTorch)
+│   ├── data_loader.py   # Data ingestion & synthetic generation
+│   ├── train.py         # Subsystem model training loop
+│   └── config.py        # Central configuration
+├── 📂 models/           # Trained Model Artifacts (.pth, .json)
+├── 📂 src/              # Digital Twin Dashboard (Next.js 14)
+│   ├── app/             # App Router & API Routes
+│   ├── components/      # React Three Fiber Components (3D)
+│   └── store/           # Global State (Zustand)
+├── .env                 # Environment Config
+└── requirements.txt     # Python Dependencies
+```
+
+## 🗺️ Roadmap
+
+- [x] **Phase 1:** Core Architecture & Data Pipelines
+- [x] **Phase 2:** 4-Category Model Training (Engine, Brakes, Battery, Tires)
+- [x] **Phase 3:** Real-time 3D Visualization & Mechanic AI
+- [ ] **Phase 4:** Edge Deployment Optimization (ONNX)
+- [ ] **Phase 5:** Augmented Reality (AR) Interface
+- [ ] **Phase 6:** Vehicle-to-Vehicle (V2V) Communication Protocol
 
 ---
 
