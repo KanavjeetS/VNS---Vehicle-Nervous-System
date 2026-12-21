@@ -34,12 +34,13 @@ This section guides you through submitting an enhancement suggestion, including 
 ## 💻 Development Setup
 
 1.  **Clone the repo**: `git clone https://github.com/KanavjeetS/VNS---Vehicle-Nervous-System.git`
-2.  **Install Python deps**: `pip install -r requirements.txt`
-3.  **Install Node deps**: `cd src && npm install`
-4.  **Run Dev Server**: `npm run dev`
+2.  **Install the locked environment** (needs [uv](https://docs.astral.sh/uv/)): `make setup`
+3.  **Optional, for experiments**: `make data` downloads NASA C-MAPSS into `data/raw/` and checks SHA-256 checksums.
 
 ## 🧪 Testing
--   Run Python tests: `python -m pytest execution/tests/`
--   Run Frontend tests: `npm run test`
+
+-   `make check` runs ruff, `mypy --strict` and pytest with coverage. Tests use a small synthetic dataset, so no download is needed.
+-   `make audit` scans the locked dependencies for known vulnerabilities.
+-   If you change the pipeline or a model, re-run `make results` and commit the updated `results/` files with your change. Never edit numbers in the README by hand.
 
 Thank you for your contribution!

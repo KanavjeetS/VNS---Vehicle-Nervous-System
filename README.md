@@ -1,121 +1,154 @@
-# VNS: Vehicle Nervous System 🏎️✨
+# VNS: Vehicle Nervous System — remaining-useful-life prediction
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
-![Next.js](https://img.shields.io/badge/Next.js-14-black)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.0-red)
-![Status](https://img.shields.io/badge/Status-Operational-green)
+[![CI](https://github.com/KanavjeetS/VNS---Vehicle-Nervous-System/actions/workflows/ci.yml/badge.svg)](https://github.com/KanavjeetS/VNS---Vehicle-Nervous-System/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.13-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
 
-> **"Where Physics meets Intelligence."**  
-> A Level-4 Digital Twin architecture capable of predicting vehicle breakdowns before they happen, visualizing them in real-time 3D, and diagnosing them with an LLM-powered Mechanic.
+**Problem.** Engines and other vehicle components degrade gradually and then fail. Predictive
+maintenance tries to estimate the **remaining useful life (RUL)**, the number of operating
+cycles left before failure, from sensor readings, so that parts are serviced before they break
+but not long before.
 
----
+This repository is a reproducible RUL pipeline on **NASA C-MAPSS**, the standard public
+turbofan run-to-failure benchmark. It downloads the data with checksum verification, labels it,
+normalises for flight conditions, trains three models and scores each on the four official test
+sets with RMSE and the PHM08 (NASA) scoring function.
 
-## 🌟 The Innovation
+**Headline result (from [`results/RESULTS.md`](results/RESULTS.md)):** on FD001's 100 official
+test engines, gradient boosting on 30-cycle window statistics predicts RUL with an **RMSE of 13.5
+cycles**. The 1D-CNN reaches 17.1 ± 0.4 over 5 seeds.
 
-This isn't just a dashboard; it's a **Living Nervous System** for vehicles.
-By converging **multi-modal AI** (TFT, GNN, VAE) with **high-fidelity 3D visualization** (React Three Fiber), "The Invictus" creates a bridge between raw telemetry and human understanding.
+## Results
 
-### 🧠 Core Capabilities
--   **Predictive Maintenance:** Experimental models for engine remaining useful life (RUL), brake/APS faults and battery health. No evaluation results are published yet; the earlier "92% accuracy" figure was not backed by any evaluation code and has been removed.
--   **3D Symbiosis:** The 3D car model is **procedural and reactive**. If the engine is dying, the 3D engine block glows red. If the battery is unstable, it pulses.
--   **Mechanic chat (prototype):** the dashboard chat panel currently answers from simple keyword rules over simulated telemetry; it is not connected to an LLM.
+One prediction per test engine (the window ending at its last observed cycle), scored against
+the official uncapped `RUL_FD00x.txt` ground truth. Lower is better for both metrics. The NASA
+score is a sum over engines, so compare it only within a row.
 
----
+| Subset | Conditions / fault modes | Test engines | Ridge (last cycle) RMSE | GBM (window stats) RMSE | 1D-CNN RMSE (5 seeds) | GBM NASA score | 1D-CNN NASA score |
+|---|---|---:|---:|---:|---:|---:|---:|
+| FD001 | 1 / 1 | 100 | 21.62 | **13.51** | 17.05 ± 0.44 | **256** | 480 ± 54 |
+| FD002 | 6 / 1 | 259 | 32.77 | **26.68** | 28.99 ± 0.45 | **8,364** | 13,908 ± 2,074 |
+| FD003 | 1 / 2 | 100 | 22.35 | **14.19** | 17.11 ± 0.86 | **311** | 801 ± 428 |
+| FD004 | 6 / 2 | 248 | 36.35 | **27.21** | 28.81 ± 0.92 | **5,208** | 6,762 ± 1,189 |
 
-## 🏗️ Architecture
+Exact settings, library versions, per-seed runs and fit times are in
+[`results/results.json`](results/results.json). The full run took 19.5 minutes on a 4-core CPU.
 
-The system operates on a **3-Layer Intelligent Architecture**:
+What the numbers say:
 
-| Layer | Component | Tech Stack | Role |
-|-------|-----------|------------|------|
-| **L3: Execution** | `execution/` | **PyTorch, XGBoost** | Training and inference scripts for the Engine, Brakes and Battery models. |
-| **L4: Visualization** | `src/` | **Next.js, Three.js** | The "Body". A real-time 3D interface that renders vehicle state using React Three Fiber. |
+- A linear model on the latest cycle alone is a weak baseline (RMSE 21.6 to 36.3).
+- Summarising the last 30 cycles (level, spread and trend of each sensor) and fitting gradient
+  boosting is the strongest model here on every subset.
+- The 1D-CNN, an architecture from the literature trained without per-subset tuning, beats the
+  linear baseline but not the boosted trees. Its validation RMSE on held-out training engines
+  (13 to 19) is noticeably better than its test RMSE, because validation scores every window
+  of an engine, while the test protocol scores only the last one.
+- FD002 and FD004 (six flight conditions) remain much harder, even with per-condition
+  normalisation.
 
----
+## Pipeline
 
-## 📂 Project Structure
-
-```bash
-VNS-Vehicle-Nervous-System/
-├── 📂 execution/        # ML Training & Inference Scripts (PyTorch)
-│   ├── data_loader.py   # Data ingestion
-│   ├── train.py         # Subsystem model training loop
-│   └── config.py        # Central configuration
-├── 📂 models/           # Trained Model Artifacts (.pth, .json)
-├── 📂 src/              # Digital Twin Dashboard (Next.js 14)
-│   ├── app/             # App Router & API Routes
-│   ├── components/      # React Three Fiber Components (3D)
-│   └── store/           # Global State (Zustand)
-├── .env                 # Environment Config
-└── requirements.txt     # Python Dependencies
+```mermaid
+flowchart LR
+    A["NASA CMAPSSData.zip"] -->|"vns download<br/>SHA-256 check"| B["data/raw/*.txt"]
+    B --> C["load + validate<br/>26 columns, consecutive cycles"]
+    C --> D["RUL labels<br/>capped at 125"]
+    D --> E["z-score per operating condition<br/>(k-means, k=6, FD002/FD004)"]
+    E --> F["30-cycle windows<br/>14 informative sensors"]
+    F --> G1["Ridge<br/>last cycle"]
+    F --> G2["Gradient boosting<br/>window statistics"]
+    F --> G3["1D-CNN (JAX)<br/>5 seeds, early stopping<br/>on held-out engines"]
+    G1 --> H["RMSE + NASA score<br/>official test sets"]
+    G2 --> H
+    G3 --> H
+    H --> I["results/results.json<br/>results/RESULTS.md"]
 ```
 
-## 🗺️ Roadmap
+| Module | Responsibility |
+|---|---|
+| `vns.download` | Fetch the archive (https only, size-capped), extract only the 12 expected files by base name, verify SHA-256 before anything lands in `data/raw/` |
+| `vns.data` | Parse and validate the text files (column count, numeric values, cycles +1 per step, RUL count matches test engines) |
+| `vns.preprocess` | Capped RUL labels; `ConditionNormalizer` (k-means on the three settings, per-condition mean/std fitted on training data only) |
+| `vns.windowing` | All full training windows per engine (the failure window included); one left-padded last window per test engine |
+| `vns.features` | Last / mean / std / min / max / least-squares slope per sensor and window |
+| `vns.models` | `LastCycleRidge`, `WindowStatsGbm`, `CnnRegressor` (JAX + optax) |
+| `vns.metrics` | RMSE and the asymmetric PHM08 score |
+| `vns.experiment`, `vns.cli` | Run everything, write `results.json` and `RESULTS.md` |
 
-- [x] **Phase 1:** Core Architecture & Data Pipelines
-- [ ] **Phase 2:** Model training with a reproducible evaluation on public data
-- [x] **Phase 3:** Real-time 3D Visualization & Mechanic AI
-- [ ] **Phase 4:** Edge Deployment Optimization (ONNX)
-- [ ] **Phase 5:** Augmented Reality (AR) Interface
-- [ ] **Phase 6:** Vehicle-to-Vehicle (V2V) Communication Protocol
+## Quickstart
 
----
+Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/). Everything runs on CPU.
 
-## 🚀 Quick Start
-
-### 1. Clone & Setup
-
-> Datasets are no longer committed to the repository. Download NASA C-MAPSS separately (a download script follows in the next change).
 ```bash
 git clone https://github.com/KanavjeetS/VNS---Vehicle-Nervous-System.git
 cd VNS---Vehicle-Nervous-System
+uv sync --frozen          # or: make setup
+make check                # ruff, mypy --strict, pytest (synthetic data, no download)
+
+make data                 # download C-MAPSS into data/raw/ and verify checksums
+make results              # retrain everything and rewrite results/ (~20-30 min)
 ```
 
-### 2. The Brain (Python)
-Install dependencies and train the AI models.
+Smaller runs:
+
 ```bash
-pip install -r requirements.txt
-python execution/train.py
-# Output: Models saved to saved_models/
+uv run vns evaluate --subsets FD001 --seeds 0      # one subset, one CNN seed (~1 min)
+uv run vns verify                                  # re-check data/raw/ against the checksums
+uv run vns report                                  # re-render RESULTS.md from results.json
 ```
 
-### 3. The Body (Next.js)
-Launch the 3D Experience.
-```bash
-cd src
-npm install
-npm run dev
+If the NASA URL is unreachable or moves, download `CMAPSSData.zip` yourself from the
+[data.nasa.gov dataset page](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data)
+and run `uv run vns download --archive path/to/CMAPSSData.zip`. The same checksums are enforced.
+
+On machines with few cores shared with other work, keep `OMP_NUM_THREADS=1` (the Makefile sets
+it): with four OpenMP threads, scikit-learn's gradient boosting was about 100 times slower on the
+4-core VM used for the results.
+
+## Data, credit and licence
+
+- **Dataset:** C-MAPSS Aircraft Engine Simulator Data (turbofan engine degradation simulation),
+  NASA Ames Prognostics Center of Excellence. Reference: A. Saxena, K. Goebel, D. Simon and
+  N. Eklund, "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation",
+  *Proc. 1st International Conference on Prognostics and Health Management (PHM08)*, Denver CO,
+  2008.
+- **Licence:** data.nasa.gov lists the dataset with "License not specified". The data is not
+  redistributed here: `vns download` fetches it from NASA's own distribution point. Check NASA's
+  terms before redistributing it.
+- **Checksums:** the pinned SHA-256 values in `src/vns/download.py` were computed from the
+  original C-MAPSS text files that were previously committed to this repository.
+- **CNN architecture:** after X. Li, Q. Ding and J.-Q. Sun, "Remaining useful life estimation in
+  prognostics using deep convolution neural networks", *Reliability Engineering & System Safety*
+  172 (2018).
+- **Code:** MIT, see [LICENSE](LICENSE).
+
+## Honest limits
+
+- **Simulated data.** C-MAPSS is a simulation of one turbofan model, not field data from
+  vehicles. Nothing here has been validated on real cars, brakes, batteries or tyres.
+- **No per-subset tuning.** One configuration is used for all four subsets. The CNN design was
+  picked on FD001 validation engines (a wider ReLU network overfitted within about 10 epochs).
+  The test sets were never used for model selection. Published deep models report lower errors,
+  especially on FD002/FD004. This repository does not reproduce those numbers.
+- **Capped labels, uncapped truth.** Training labels are capped at 125 cycles, so the models
+  learn to predict at most about 125 (the CNN output is clipped to 125). Test engines with a larger true RUL contribute error by design.
+  Some papers also cap the test truth, which gives lower RMSE than reported here.
+- **Point estimates only.** There are no prediction intervals or calibrated uncertainty yet.
+- **Download path.** The download and extraction code is covered by tests with local archives
+  (nested zips, path traversal, checksum mismatch). The live NASA URL could not be reached from
+  the machine that produced these results, so the files were verified from a local copy.
+- **CPU timings** come from a shared 4-core cloud VM and vary between runs.
+
+## Project layout
+
+```text
+src/vns/            Python package (pipeline, models, CLI)
+tests/              pytest suite (synthetic C-MAPSS-format fixtures)
+results/            committed results.json, RESULTS.md and the training log
+Makefile            setup / check / data / results targets
+pyproject.toml      metadata and tool config; uv.lock pins every dependency
 ```
-Open [http://localhost:3000](http://localhost:3000) to enter the cockpit.
 
----
+## Author
 
-## 🖼️ Visuals
-
-### Real-time 3D Diagnostics
-*The vehicle chassis is rendered procedurally. Components change color based on real-time inference.*
-
-### "Mechanic AI" Chat
-> **User:** "What's wrong with the brakes?"  
-> **Invictus:** "I'm detecting a 45% probability of APS failure in the rear axle. This is likely due to a pressure leakage. Recommended action: Inspect the air compressor valve."
-
----
-
-## 🛠️ Technologies Used
-
--   **Frontend:** Next.js 14, React Three Fiber (R3F), Drei, TailwindCSS, Zustand, Recharts.
--   **AI/ML:** PyTorch Lightning, PyTorch Forecasting (Temporal Fusion Transformer), XGBoost, Scikit-Learn.
--   **GenAI:** Google Gemini Pro (via Vercel AI SDK patterns).
--   **Backend:** Next.js API Routes (Serverless).
-
----
-
-## 👤 Author
-
-**Kanav Jeet Singh**  
-*Visionary Developer & Architect*
-
----
-
-*Built with ❤️ and ☕.*
+**Kanav Jeet Singh** — [github.com/KanavjeetS](https://github.com/KanavjeetS)
