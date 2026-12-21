@@ -3,14 +3,13 @@ message: "If you use this software in your research, please cite it as below."
 authors:
   - family-names: "Singh"
     given-names: "Kanav Jeet"
-title: "VNS: Vehicle Nervous System - A Level-4 Digital Twin Framework"
-version: 1.0.0
-date-released: 2024-05-20
+title: "VNS: remaining-useful-life prediction on NASA C-MAPSS"
+version: 0.2.0
 url: "https://github.com/KanavjeetS/VNS---Vehicle-Nervous-System"
 keywords:
   - digital-twin
   - predictive-maintenance
-  - artificial-intelligence
-  - threejs
-  - pytorch
+  - remaining-useful-life
+  - c-mapss
+  - jax
 license: "MIT"
