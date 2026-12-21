@@ -61,3 +61,7 @@ cmapss/
 scania/
 saved_models/
 lightning_logs/
+
+# Test artefacts
+.coverage
+coverage.xml
