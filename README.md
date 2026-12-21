@@ -17,9 +17,9 @@ This isn't just a dashboard; it's a **Living Nervous System** for vehicles.
 By converging **multi-modal AI** (TFT, GNN, VAE) with **high-fidelity 3D visualization** (React Three Fiber), "The Invictus" creates a bridge between raw telemetry and human understanding.
 
 ### 🧠 Core Capabilities
--   **Predictive Maintenance:** Forecasts Engine RUL, Brake Wear, and Battery Health with 92% accuracy.
+-   **Predictive Maintenance:** Experimental models for engine remaining useful life (RUL), brake/APS faults and battery health. No evaluation results are published yet; the earlier "92% accuracy" figure was not backed by any evaluation code and has been removed.
 -   **3D Symbiosis:** The 3D car model is **procedural and reactive**. If the engine is dying, the 3D engine block glows red. If the battery is unstable, it pulses.
--   **Mechanic AI:** "Talk to your car." A Gemini-powered agent that translates complex sensor data into plain English advice (e.g., *"Check your Front-Left Tire pressure immediately"*).
+-   **Mechanic chat (prototype):** the dashboard chat panel currently answers from simple keyword rules over simulated telemetry; it is not connected to an LLM.
 
 ---
 
@@ -29,7 +29,7 @@ The system operates on a **3-Layer Intelligent Architecture**:
 
 | Layer | Component | Tech Stack | Role |
 |-------|-----------|------------|------|
-| **L3: Execution** | `execution/` | **PyTorch, XGBoost** | The "Subconscious". Runs 4 distinct AI models (Engine, Brakes, Battery, Tires) to generate health scores. |
+| **L3: Execution** | `execution/` | **PyTorch, XGBoost** | Training and inference scripts for the Engine, Brakes and Battery models. |
 | **L4: Visualization** | `src/` | **Next.js, Three.js** | The "Body". A real-time 3D interface that renders vehicle state using React Three Fiber. |
 
 ---
@@ -38,9 +38,8 @@ The system operates on a **3-Layer Intelligent Architecture**:
 
 ```bash
 VNS-Vehicle-Nervous-System/
-├── 📂 directives/       # Standard Operating Procedures (SOPs)
 ├── 📂 execution/        # ML Training & Inference Scripts (PyTorch)
-│   ├── data_loader.py   # Data ingestion & synthetic generation
+│   ├── data_loader.py   # Data ingestion
 │   ├── train.py         # Subsystem model training loop
 │   └── config.py        # Central configuration
 ├── 📂 models/           # Trained Model Artifacts (.pth, .json)
@@ -55,7 +54,7 @@ VNS-Vehicle-Nervous-System/
 ## 🗺️ Roadmap
 
 - [x] **Phase 1:** Core Architecture & Data Pipelines
-- [x] **Phase 2:** 4-Category Model Training (Engine, Brakes, Battery, Tires)
+- [ ] **Phase 2:** Model training with a reproducible evaluation on public data
 - [x] **Phase 3:** Real-time 3D Visualization & Mechanic AI
 - [ ] **Phase 4:** Edge Deployment Optimization (ONNX)
 - [ ] **Phase 5:** Augmented Reality (AR) Interface
@@ -66,9 +65,11 @@ VNS-Vehicle-Nervous-System/
 ## 🚀 Quick Start
 
 ### 1. Clone & Setup
+
+> Datasets are no longer committed to the repository. Download NASA C-MAPSS separately (a download script follows in the next change).
 ```bash
-git clone https://github.com/yourusername/the-invictus.git
-cd the-invictus
+git clone https://github.com/KanavjeetS/VNS---Vehicle-Nervous-System.git
+cd VNS---Vehicle-Nervous-System
 ```
 
 ### 2. The Brain (Python)

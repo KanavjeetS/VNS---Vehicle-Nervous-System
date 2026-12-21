@@ -54,3 +54,14 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# Downloaded datasets and training outputs (never commit raw data)
+data/
+cmapss/
+scania/
+saved_models/
+lightning_logs/
+
+# Test artefacts
+.coverage
+coverage.xml

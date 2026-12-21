@@ -130,60 +130,6 @@ class DataLoaderManager:
             print(f"Error loading CAN Bus: {e}")
             return pd.DataFrame()
 
-    def generate_synthetic_tires(self, num_samples=1000):
-        """
-        Generates Synthetic Tire Data.
-        Features: 
-        - Pressure_FL, Pressure_FR, Pressure_RL, Pressure_RR (PSI)
-        - Temp_FL, Temp_FR, ... (Celsius)
-        - Vibration_Level (Hz)
-        - Tread_Depth (mm)
-        Target: 
-        - Tire_Condition (0: Good, 1: Warning, 2: Critical) 
-        - For simplicity -> Binary (0: OK, 1: Fail)
-        """
-        print("Generating Synthetic Tire data...")
-        np.random.seed(42)
-        
-        # Normal Conditions
-        pressure = np.random.normal(32, 2, (num_samples, 4)) # Normal 32 PSI
-        temp = np.random.normal(60, 5, (num_samples, 4)) # Normal 60C
-        vibration = np.random.normal(10, 2, (num_samples, 1))
-        tread = np.random.uniform(2, 8, (num_samples, 1)) # 2mm to 8mm
-        
-        # Inject Faults directly
-        labels = np.zeros(num_samples)
-        
-        for i in range(num_samples):
-            # Simulation Logic: 
-            # Low Pressure (<25) OR High Temp (>90) OR Low Tread (<1.6mm) -> Failure
-            
-            # Randomly create failure mode in 20% of data
-            if np.random.rand() < 0.2:
-                mode = np.random.choice(['puncture', 'overheat', 'bald'])
-                if mode == 'puncture':
-                    pressure[i, 0] = np.random.uniform(10, 20) # Flat tire
-                elif mode == 'overheat':
-                    temp[i, 0] = np.random.uniform(95, 120)
-                elif mode == 'bald':
-                    tread[i] = np.random.uniform(0.5, 1.5)
-                
-                labels[i] = 1 # Failure
-        
-        cols = ['P_FL', 'P_FR', 'P_RL', 'P_RR', 
-                'T_FL', 'T_FR', 'T_RL', 'T_RR', 
-                'Vibration', 'Tread_Depth']
-        
-        data = np.hstack([pressure, temp, vibration, tread])
-        df = pd.DataFrame(data, columns=cols)
-        
-        # Scale
-        scaler = MinMaxScaler()
-        df[cols] = scaler.fit_transform(df[cols])
-        self.scalers['tires'] = scaler
-        
-        return df, pd.Series(labels)
-
 # Dataset implementations for PyTorch
 
 class CMDateset(Dataset):
