@@ -23,6 +23,8 @@ dependencies = [
     "jax>=0.4.35,<0.9",
     "jaxlib>=0.4.35,<0.9",
     "optax>=0.2.4,<0.3",
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.32,<1",
 ]
 
 [project.scripts]
@@ -33,6 +35,7 @@ Repository = "https://github.com/KanavjeetS/VNS---Vehicle-Nervous-System"
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18.1",
     "mypy>=1.13",
     "pandas-stubs>=2.2",
     "pip-audit>=2.7",
@@ -47,7 +50,7 @@ packages = ["src/vns"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src", "tests", "scripts"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PT", "NPY", "PD", "C4", "S"]
@@ -59,7 +62,7 @@ ignore = ["N803", "N806"]
 [tool.mypy]
 strict = true
 python_version = "3.11"
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 warn_unreachable = true
 
 [[tool.mypy.overrides]]
