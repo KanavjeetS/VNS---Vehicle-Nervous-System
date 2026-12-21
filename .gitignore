@@ -54,3 +54,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# Third-party agent skill packs (keep local copies out of the repo)
+antigravity-awesome-skills-main/
