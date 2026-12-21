@@ -13,7 +13,6 @@ from data_loader import DataLoaderManager
 from models.tft_model import EngineRULPredictor
 from models.vae_model import BatteryVAE
 from models.component_classifier import ComponentClassifier
-from models.tire_model import TireClassifier
 
 # --- MODULE A: ENGINE (RUL Prediction) ---
 def train_engine_rul(dl_manager):
@@ -109,15 +108,6 @@ def train_battery_health(dl_manager):
     torch.save(model.state_dict(), path)
     print(f"Battery VAE model saved to {path}")
 
-# --- MODULE D: TIRES (Synthetic RF Classification) ---
-def train_tires_classifier(dl_manager):
-    print("\n=== Training Module D: Tires (Random Forest) ===")
-    df, y = dl_manager.generate_synthetic_tires()
-    
-    model = TireClassifier()
-    model.train(df, y)
-    model.save()
-
 def main():
     print("Initializing Data Loader...")
     dl = DataLoaderManager()
@@ -125,7 +115,6 @@ def main():
     train_engine_rul(dl)
     train_brakes_classifier(dl)
     train_battery_health(dl)
-    train_tires_classifier(dl)
     
     print("\nAll training steps completed.")
 
