@@ -19,7 +19,7 @@ By converging **multi-modal AI** (TFT, GNN, VAE) with **high-fidelity 3D visuali
 ### 🧠 Core Capabilities
 -   **Predictive Maintenance:** Experimental models for engine remaining useful life (RUL), brake/APS faults and battery health. No evaluation results are published yet; the earlier "92% accuracy" figure was not backed by any evaluation code and has been removed.
 -   **3D Symbiosis:** The 3D car model is **procedural and reactive**. If the engine is dying, the 3D engine block glows red. If the battery is unstable, it pulses.
--   **Mechanic AI:** "Talk to your car." A Gemini-powered agent that translates complex sensor data into plain English advice (e.g., *"Check your Front-Left Tire pressure immediately"*).
+-   **Mechanic chat (prototype):** the dashboard chat panel currently answers from simple keyword rules over simulated telemetry; it is not connected to an LLM.
 
 ---
 
