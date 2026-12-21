@@ -1,0 +1,350 @@
+{
+  "config": {
+    "subsets": [
+      "FD001",
+      "FD002",
+      "FD003",
+      "FD004"
+    ],
+    "window": 30,
+    "rul_cap": 125,
+    "val_fraction": 0.15,
+    "split_seed": 0,
+    "cnn_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ridge_alpha": 1.0,
+    "gbm": {
+      "max_iter": 400,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0
+    },
+    "cnn": {
+      "channels": [
+        10,
+        10,
+        10,
+        10,
+        1
+      ],
+      "kernel_sizes": [
+        10,
+        10,
+        10,
+        10,
+        3
+      ],
+      "activation": "tanh",
+      "hidden": 100,
+      "dropout": 0.5,
+      "learning_rate": 0.001,
+      "batch_size": 512,
+      "max_epochs": 100,
+      "patience": 20,
+      "rul_cap": 125.0
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "cpu_count": "4",
+    "OMP_NUM_THREADS": "1",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.10.0",
+    "jax": "0.8.3",
+    "jaxlib": "0.8.3",
+    "optax": "0.2.9"
+  },
+  "protocol": "Train on train_FD00x with RUL labels capped at rul_cap; score one prediction per test engine (window ending at its last cycle) against the official uncapped RUL_FD00x ground truth. CNN early stopping uses held-out training engines only.",
+  "subsets": {
+    "FD001": {
+      "n_train_windows": 17731,
+      "n_train_units": 100,
+      "n_test_units": 100,
+      "models": {
+        "ridge_last_cycle": {
+          "rmse": 21.624,
+          "nasa_score": 1089.9,
+          "fit_seconds": 0.0
+        },
+        "gbm_window_stats": {
+          "rmse": 13.512,
+          "nasa_score": 256.0,
+          "fit_seconds": 3.8
+        },
+        "cnn_1d": {
+          "rmse_mean": 17.053,
+          "rmse_std": 0.436,
+          "nasa_score_mean": 480.2,
+          "nasa_score_std": 53.8,
+          "seeds": [
+            {
+              "seed": 0,
+              "rmse": 17.272,
+              "nasa_score": 461.5,
+              "best_epoch": 65,
+              "epochs_run": 85,
+              "val_rmse": 14.54,
+              "fit_seconds": 41.4
+            },
+            {
+              "seed": 1,
+              "rmse": 17.294,
+              "nasa_score": 473.3,
+              "best_epoch": 63,
+              "epochs_run": 83,
+              "val_rmse": 14.307,
+              "fit_seconds": 39.6
+            },
+            {
+              "seed": 2,
+              "rmse": 16.323,
+              "nasa_score": 408.0,
+              "best_epoch": 62,
+              "epochs_run": 82,
+              "val_rmse": 13.586,
+              "fit_seconds": 37.5
+            },
+            {
+              "seed": 3,
+              "rmse": 17.395,
+              "nasa_score": 553.4,
+              "best_epoch": 36,
+              "epochs_run": 56,
+              "val_rmse": 16.844,
+              "fit_seconds": 31.2
+            },
+            {
+              "seed": 4,
+              "rmse": 16.982,
+              "nasa_score": 504.7,
+              "best_epoch": 63,
+              "epochs_run": 83,
+              "val_rmse": 15.17,
+              "fit_seconds": 48.1
+            }
+          ]
+        }
+      }
+    },
+    "FD002": {
+      "n_train_windows": 46219,
+      "n_train_units": 260,
+      "n_test_units": 259,
+      "models": {
+        "ridge_last_cycle": {
+          "rmse": 32.765,
+          "nasa_score": 20197.2,
+          "fit_seconds": 0.0
+        },
+        "gbm_window_stats": {
+          "rmse": 26.68,
+          "nasa_score": 8363.8,
+          "fit_seconds": 6.2
+        },
+        "cnn_1d": {
+          "rmse_mean": 28.99,
+          "rmse_std": 0.453,
+          "nasa_score_mean": 13907.7,
+          "nasa_score_std": 2074.3,
+          "seeds": [
+            {
+              "seed": 0,
+              "rmse": 28.453,
+              "nasa_score": 13588.8,
+              "best_epoch": 28,
+              "epochs_run": 48,
+              "val_rmse": 17.435,
+              "fit_seconds": 60.3
+            },
+            {
+              "seed": 1,
+              "rmse": 29.372,
+              "nasa_score": 13478.0,
+              "best_epoch": 13,
+              "epochs_run": 33,
+              "val_rmse": 19.009,
+              "fit_seconds": 28.3
+            },
+            {
+              "seed": 2,
+              "rmse": 28.614,
+              "nasa_score": 12313.8,
+              "best_epoch": 27,
+              "epochs_run": 47,
+              "val_rmse": 18.129,
+              "fit_seconds": 63.6
+            },
+            {
+              "seed": 3,
+              "rmse": 29.027,
+              "nasa_score": 12666.4,
+              "best_epoch": 28,
+              "epochs_run": 48,
+              "val_rmse": 18.049,
+              "fit_seconds": 64.0
+            },
+            {
+              "seed": 4,
+              "rmse": 29.482,
+              "nasa_score": 17491.5,
+              "best_epoch": 26,
+              "epochs_run": 46,
+              "val_rmse": 18.541,
+              "fit_seconds": 66.7
+            }
+          ]
+        }
+      }
+    },
+    "FD003": {
+      "n_train_windows": 21820,
+      "n_train_units": 100,
+      "n_test_units": 100,
+      "models": {
+        "ridge_last_cycle": {
+          "rmse": 22.353,
+          "nasa_score": 2469.3,
+          "fit_seconds": 0.0
+        },
+        "gbm_window_stats": {
+          "rmse": 14.189,
+          "nasa_score": 311.0,
+          "fit_seconds": 3.7
+        },
+        "cnn_1d": {
+          "rmse_mean": 17.112,
+          "rmse_std": 0.859,
+          "nasa_score_mean": 801.1,
+          "nasa_score_std": 427.6,
+          "seeds": [
+            {
+              "seed": 0,
+              "rmse": 16.547,
+              "nasa_score": 497.6,
+              "best_epoch": 81,
+              "epochs_run": 100,
+              "val_rmse": 13.368,
+              "fit_seconds": 67.8
+            },
+            {
+              "seed": 1,
+              "rmse": 16.469,
+              "nasa_score": 515.2,
+              "best_epoch": 55,
+              "epochs_run": 75,
+              "val_rmse": 15.577,
+              "fit_seconds": 43.8
+            },
+            {
+              "seed": 2,
+              "rmse": 16.48,
+              "nasa_score": 466.2,
+              "best_epoch": 97,
+              "epochs_run": 100,
+              "val_rmse": 14.018,
+              "fit_seconds": 62.3
+            },
+            {
+              "seed": 3,
+              "rmse": 17.778,
+              "nasa_score": 1167.3,
+              "best_epoch": 55,
+              "epochs_run": 75,
+              "val_rmse": 14.152,
+              "fit_seconds": 47.3
+            },
+            {
+              "seed": 4,
+              "rmse": 18.286,
+              "nasa_score": 1359.0,
+              "best_epoch": 38,
+              "epochs_run": 58,
+              "val_rmse": 13.319,
+              "fit_seconds": 36.0
+            }
+          ]
+        }
+      }
+    },
+    "FD004": {
+      "n_train_windows": 54028,
+      "n_train_units": 249,
+      "n_test_units": 248,
+      "models": {
+        "ridge_last_cycle": {
+          "rmse": 36.346,
+          "nasa_score": 15620.9,
+          "fit_seconds": 0.0
+        },
+        "gbm_window_stats": {
+          "rmse": 27.206,
+          "nasa_score": 5208.1,
+          "fit_seconds": 7.0
+        },
+        "cnn_1d": {
+          "rmse_mean": 28.812,
+          "rmse_std": 0.919,
+          "nasa_score_mean": 6761.8,
+          "nasa_score_std": 1188.8,
+          "seeds": [
+            {
+              "seed": 0,
+              "rmse": 27.993,
+              "nasa_score": 5598.7,
+              "best_epoch": 39,
+              "epochs_run": 59,
+              "val_rmse": 17.66,
+              "fit_seconds": 88.7
+            },
+            {
+              "seed": 1,
+              "rmse": 29.788,
+              "nasa_score": 7322.2,
+              "best_epoch": 22,
+              "epochs_run": 42,
+              "val_rmse": 18.466,
+              "fit_seconds": 60.4
+            },
+            {
+              "seed": 2,
+              "rmse": 27.869,
+              "nasa_score": 5720.7,
+              "best_epoch": 42,
+              "epochs_run": 62,
+              "val_rmse": 17.134,
+              "fit_seconds": 90.8
+            },
+            {
+              "seed": 3,
+              "rmse": 28.68,
+              "nasa_score": 6703.2,
+              "best_epoch": 37,
+              "epochs_run": 57,
+              "val_rmse": 18.85,
+              "fit_seconds": 82.5
+            },
+            {
+              "seed": 4,
+              "rmse": 29.731,
+              "nasa_score": 8464.3,
+              "best_epoch": 38,
+              "epochs_run": 58,
+              "val_rmse": 18.592,
+              "fit_seconds": 84.3
+            }
+          ]
+        }
+      }
+    }
+  },
+  "total_seconds": 1168.7
+}
