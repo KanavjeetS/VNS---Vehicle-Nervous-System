@@ -33,9 +33,9 @@ jobs:
       - name: Install locked environment
         run: uv sync --frozen
       - name: Ruff lint
-        run: uv run ruff check src tests
+        run: uv run ruff check src tests scripts
       - name: Ruff format check
-        run: uv run ruff format --check src tests
+        run: uv run ruff format --check src tests scripts
       - name: Mypy (strict)
         run: uv run mypy
       - name: Pytest with coverage
@@ -61,3 +61,31 @@ jobs:
           uv export --frozen --no-hashes --no-emit-project -o audit-requirements.txt
           uvx pip-audit --strict -r audit-requirements.txt
 
+  docker:
+    name: Docker image + API smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          python-version: "3.13"
+      - name: Train a smoke-test model on synthetic C-MAPSS-format data
+        run: |
+          uv sync --frozen
+          uv run python -c "from pathlib import Path; from tests.conftest import write_synthetic_cmapss; write_synthetic_cmapss(Path('/tmp/synthetic'))"
+          uv run vns train-model --data-dir /tmp/synthetic --out artifacts/model.joblib
+      - name: Build image
+        run: docker build -t vns-rul:ci .
+      - name: Run container and call the API
+        run: |
+          docker run -d --name vns -p 8000:8000 -v "$PWD/artifacts:/models:ro" vns-rul:ci
+          for _ in $(seq 1 30); do curl -fsS localhost:8000/health && break; sleep 1; done
+          curl -fsS localhost:8000/health | grep -q '"model_loaded":true'
+          python3 -c "import json; c={k: 1.0 for k in ['setting_1','setting_2','setting_3']+[f's{i}' for i in range(1,22)]}; print(json.dumps({'cycles':[c]*5}))" > body.json
+          curl -fsS -X POST localhost:8000/predict -H 'content-type: application/json' -d @body.json | tee response.json
+          grep -q '"padded":true' response.json
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/predict -H 'content-type: application/json' -d '{"cycles":[]}')" = 422
+      - name: Container logs
+        if: always()
+        run: docker logs vns || true

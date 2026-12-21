@@ -1,4 +1,4 @@
-"""Command-line entry point: ``vns download | verify | evaluate | report``."""
+"""Command-line entry point: ``vns download | verify | evaluate | report | train-model | serve``."""
 
 from __future__ import annotations
 
@@ -10,7 +10,9 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from vns import download as dl
+from vns.data import load_subset
 from vns.experiment import ExperimentConfig, parse_subsets, run, save, to_markdown
+from vns.inference import RulPredictor
 
 DEFAULT_DATA_DIR = Path("data/raw")
 
@@ -41,6 +43,16 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_report = sub.add_parser("report", help="re-render RESULTS.md from an existing results.json")
     p_report.add_argument("--results", type=Path, default=Path("results/results.json"))
+
+    p_train = sub.add_parser("train-model", help="fit the GBM predictor used by the HTTP API")
+    p_train.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
+    p_train.add_argument("--subset", default="FD001")
+    p_train.add_argument("--out", type=Path, default=Path("artifacts/model.joblib"))
+
+    p_serve = sub.add_parser("serve", help="run the HTTP inference API")
+    p_serve.add_argument("--model", type=Path, default=Path("artifacts/model.joblib"))
+    p_serve.add_argument("--host", default="127.0.0.1")
+    p_serve.add_argument("--port", type=int, default=8000)
     return parser
 
 
@@ -71,6 +83,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             target = args.results.with_name("RESULTS.md")
             target.write_text(to_markdown(results))
             print(f"wrote {target}")
+        elif args.command == "train-model":
+            (subset,) = parse_subsets([args.subset])
+            predictor = RulPredictor.train(load_subset(args.data_dir, subset).train, subset)
+            digest = predictor.save(args.out)
+            print(f"wrote {args.out} (sha256 {digest[:12]}...)")
+        elif args.command == "serve":  # pragma: no cover - runs a server until interrupted
+            import uvicorn
+
+            from vns.api import create_app
+
+            uvicorn.run(create_app(args.model), host=args.host, port=args.port)
     except (dl.ChecksumError, ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

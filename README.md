@@ -74,6 +74,7 @@ flowchart LR
 | `vns.models` | `LastCycleRidge`, `WindowStatsGbm`, `CnnRegressor` (JAX + optax) |
 | `vns.metrics` | RMSE and the asymmetric PHM08 score |
 | `vns.experiment`, `vns.cli` | Run everything, write `results.json` and `RESULTS.md` |
+| `vns.inference`, `vns.api` | Saveable predictor with a SHA-256 sidecar; FastAPI service with strict input validation |
 
 ## Quickstart
 
@@ -104,6 +105,40 @@ and run `uv run vns download --archive path/to/CMAPSSData.zip`. The same checksu
 On machines with few cores shared with other work, keep `OMP_NUM_THREADS=1` (the Makefile sets
 it): with four OpenMP threads, scikit-learn's gradient boosting was about 100 times slower on the
 4-core VM used for the results.
+
+## Serving predictions
+
+A small FastAPI service exposes the FD001 gradient-boosting model, so a maintenance system can
+send an engine's recent cycles and get its predicted RUL back.
+
+```bash
+make model                # train on FD001 -> artifacts/model.joblib (+ .sha256, .json card)
+make serve                # http://127.0.0.1:8000, interactive docs at /docs
+
+uv run python scripts/request_from_test_set.py --unit 3 \
+  | curl -s -X POST localhost:8000/predict -H 'content-type: application/json' -d @-
+# {"rul_cycles":39.43,"rul_cap":125,"cycles_received":126,"cycles_used":30,"padded":false,...}
+```
+
+Or with Docker (the model is mounted, not baked into the image):
+
+```bash
+docker build -t vns-rul .
+docker run -p 8000:8000 -v "$PWD/artifacts:/models:ro" vns-rul
+```
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | Liveness plus the loaded model's card (subset, window, RUL cap, training engines) |
+| `POST /predict` | Body `{"cycles": [{"setting_1": ..., "setting_2": ..., "setting_3": ..., "s1": ..., "s21": ...}, ...]}`, oldest cycle first. Returns predicted RUL after the last cycle. |
+
+Input handling: 1 to 1,000 cycles per request, exactly the 24 named fields per cycle, finite
+numbers only (malformed input gets HTTP 422), request bodies over 1 MB get HTTP 413.
+Histories shorter than 30 cycles are left-padded, and the response says so (`"padded": true`).
+The service refuses to start if the model's SHA-256 sidecar is missing or does not match. It is
+read-only and has no authentication; put it behind your own gateway before exposing it beyond
+localhost. A recorded session with three real test engines is in
+[`docs/api-demo.md`](docs/api-demo.md).
 
 ## Data, credit and licence
 
@@ -137,14 +172,20 @@ it): with four OpenMP threads, scikit-learn's gradient boosting was about 100 ti
 - **Download path.** The download and extraction code is covered by tests with local archives
   (nested zips, path traversal, checksum mismatch). The live NASA URL could not be reached from
   the machine that produced these results, so the files were verified from a local copy.
+- **Model files are pickles.** `joblib` files can run code when loaded. The checksum sidecar
+  catches truncated or swapped files, not a malicious file shipped with a matching checksum,
+  so only serve models you trained yourself.
 - **CPU timings** come from a shared 4-core cloud VM and vary between runs.
 
 ## Project layout
 
 ```text
-src/vns/            Python package (pipeline, models, CLI)
+src/vns/            Python package (pipeline, models, CLI, FastAPI service)
 tests/              pytest suite (synthetic C-MAPSS-format fixtures)
 results/            committed results.json, RESULTS.md and the training log
+docs/api-demo.md    recorded API session on real FD001 test engines
+scripts/            helper to build a /predict request from a test engine
+Dockerfile          non-root inference image (model mounted at /models)
 Makefile            setup / check / data / results targets
 pyproject.toml      metadata and tool config; uv.lock pins every dependency
 ```

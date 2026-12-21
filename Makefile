@@ -1,4 +1,4 @@
-.PHONY: setup lint format typecheck test audit check data results clean
+.PHONY: setup lint format typecheck test audit check data results model serve docker clean
 
 UV ?= uv
 DATA_DIR ?= data/raw
@@ -9,12 +9,12 @@ setup:            ## install the locked environment (runtime + dev tools)
 	$(UV) sync --frozen
 
 lint:             ## ruff lint + format check
-	$(UV) run ruff check src tests
-	$(UV) run ruff format --check src tests
+	$(UV) run ruff check src tests scripts
+	$(UV) run ruff format --check src tests scripts
 
 format:
-	$(UV) run ruff format src tests
-	$(UV) run ruff check --fix src tests
+	$(UV) run ruff format src tests scripts
+	$(UV) run ruff check --fix src tests scripts
 
 typecheck:        ## mypy --strict (configured in pyproject.toml)
 	$(UV) run mypy
@@ -37,3 +37,12 @@ results: data     ## reproduce results/results.json and results/RESULTS.md (~30 
 
 clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache .coverage coverage.xml dist
+
+model: data       ## train the FD001 model served by the API (artifacts/model.joblib)
+	$(UV) run vns train-model --data-dir $(DATA_DIR) --subset FD001 --out artifacts/model.joblib
+
+serve:            ## run the inference API on http://127.0.0.1:8000 (docs at /docs)
+	$(UV) run vns serve --model artifacts/model.joblib
+
+docker:           ## build the inference image
+	docker build -t vns-rul .
