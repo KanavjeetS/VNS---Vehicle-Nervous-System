@@ -11,6 +11,9 @@ one set of readings per second over HTTP into a vehicle-scoped SQLite history. I
 shows speed, coolant, voltage, engine load, stale frames and the rules behind each flag.
 No physical vehicle is connected. The car twin does **not** use the NASA turbofan model.
 [Actual browser captures and independent stream checks](docs/evidence/car-dashboard/README.md).
+An opt-in, separate [virtual coolant forecast](docs/evidence/car-forecast/README.md)
+issues only a 5-second learned point estimate and broad synthetic interval; 15/30-second
+forecasts abstain after the independently sealed comparison failed to establish their benefit.
 
 ## Separate turbofan research benchmark
 

@@ -30,7 +30,7 @@
     label("sequence","—"); label("timestamp","—"); label("observation","NO FRAME YET");
     label("range","RECENT FRAMES"); label("chartdesc","Waiting for consecutive frames.");
     el("line").setAttribute("points","");
-    label("diagnostics","No diagnostic frame received."); setStatus("Waiting","waiting");
+    label("forecast","No forecast available."); label("diagnostics","No diagnostic frame received."); setStatus("Waiting","waiting");
   }
   const labels = {
     virtual_heat_threshold: "Simulated coolant exceeded the temperature threshold.",
@@ -70,6 +70,23 @@
       lastSummary = summary;
     }
   }
+  async function forecast(current, signal) {
+    const response = await fetch("/vehicles/"+encodeURIComponent(chosen)+"/forecasts?limit=20", {cache:"no-store",signal});
+    if (current !== epoch) return;
+    if (!response.ok) { label("forecast","Forecast unavailable."); return; }
+    const saved = await response.json();
+    if (current !== epoch) return;
+    const rows = Array.isArray(saved) ? saved : [];
+    if (!rows.length) { label("forecast","No forecast recorded; model may be disabled or history too short."); return; }
+    if (rows.some(r=>r.vehicle_id!==chosen || r.horizon_s!==5)) { label("forecast","Forecast response unavailable."); return; }
+    const box = el("forecast"), newest=rows[0];
+    box.replaceChildren();
+    append(box,"strong","Origin #"+newest.origin_sequence+" · 5 s: "+format(newest.prediction_c,1)+" °C");
+    append(box,"p","Synthetic calibration range: "+format(newest.lower_c,1)+"–"+format(newest.upper_c,1)+" °C; not a real-car confidence interval.");
+    const matured=rows.find(r=>r.status==="matured");
+    if (matured) append(box,"p","Latest matured origin #"+matured.origin_sequence+": "+format(matured.prediction_c,1)+" forecast / "+format(matured.actual_c,1)+" °C later observed (error "+format(matured.residual_c,1)+" °C).");
+    append(box,"span","Stored predictions, not live vehicle readings. Longer horizons abstain; no maintenance or safety recommendation.");
+  }
   async function poll() {
     if (inFlight) return;
     const current = epoch; inFlight = true; const ctl = new AbortController();
@@ -81,10 +98,10 @@
       if (current !== epoch) return;
       if (!Array.isArray(rows) || rows.some(x => x.vehicle_id !== chosen)) throw Error("bad response");
       if (!rows.length) { reset(); setStatus("No frames received","waiting"); }
-      else show(rows);
+      else { show(rows); try { await forecast(current,ctl.signal); } catch (_) { if(current===epoch) label("forecast","Forecast unavailable."); } }
     } catch (_) {
       if (current === epoch) {
-        setStatus("Disconnected","error");
+        setStatus("Disconnected","error"); label("forecast","Disconnected · no current forecast observation.");
         label("observation", latest < 0 ? "NO FRAME YET" : "LAST OBSERVED · NOT LIVE");
       }
     } finally { clearTimeout(stop); inFlight = false; }

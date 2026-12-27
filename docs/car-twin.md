@@ -125,3 +125,32 @@ frame 7 but before the sender recorded its acknowledgement. The process exited w
 6; the new process verified and reconciled the stored frame 7, then appended frames 8–12.
 Result: 12 accepted, zero duplicate/conflicting/gap receipts, checkpoint 12.
 [Lost acknowledgement receipt](evidence/car-resume/independent-lost-ack.json).
+
+## Optional thermal forecast
+
+The separate learned coolant model is trained on seeded variable virtual trips, not the
+fixed demo's threshold labels, real car data, or NASA engines. It is disabled by default.
+To opt in for local virtual experimentation, set the environment variable when launching:
+
+```sh
+VNS_TWIN_FORECAST_MODEL=docs/evidence/car-forecast/model.json \
+VNS_TWIN_DB="$(mktemp -d)/forecast.sqlite3" \
+uv run uvicorn vns.twin_api:create_app --factory --host 127.0.0.1 --port 8766
+# Terminal 2: a separate variable virtual trip, with live 1 Hz pacing.
+uv run python -m vns.thermal_stream --port 8766 --vehicle car-demo --samples 60
+```
+
+The variable-trip feeder accepts 12-300 samples, uses only localhost, and refuses a
+previously used vehicle ID. It does not implement checkpointed resume: use a fresh
+disposable database/ID for another manual demo.
+
+The dashboard separately shows the newest stored 5-second synthetic forecast and the
+most recent matured origin with its measured error. It shows unavailable if no model or
+no suitable history. `GET /vehicles/{id}/forecasts?limit=20` exposes recent issued rows
+with origin, target, coefficient artifact digest, `pending`, `matured` or `missed` status,
+and actual and residual in Celsius (`actual - prediction`) only on exact target matching.
+15/30-second predictions abstain in this service because their independent paired
+benchmark did not establish improvement. No issuance with a missing model or unsuitable
+sampling cadence. The wider research intervals are not reliable real-car confidence
+ranges, and no field or safety claim is made. Full adverse results and the separate
+simulation-native study are [recorded here](evidence/car-forecast/README.md).

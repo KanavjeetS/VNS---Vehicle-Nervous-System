@@ -1,0 +1,688 @@
+{
+  "candidate_commit": "b07ac5f66a531d03d21fb1ab90dc1b12d2af51a1",
+  "fixture_sha256": "be9f16e95aee41cb89664e9ad38df5906303dd5d4a8b6624fb51dbae9160eed5",
+  "independent_thermal_coefficients": [
+    0.5528109848210815,
+    0.991984734461246,
+    0.6031276407620467,
+    -0.001167577792121661
+  ],
+  "metrics": {
+    "all": {
+      "15": {
+        "candidate_persistence": {
+          "bias": -0.40594675925925966,
+          "mae": 4.9140597222222215,
+          "rmse": 8.112225955147029
+        },
+        "candidate_ridge": {
+          "bias": -0.3459204571299842,
+          "mae": 5.172248427260887,
+          "rmse": 7.653416551803165
+        },
+        "candidate_thermal": {
+          "bias": -0.582701520695103,
+          "mae": 5.294710868733734,
+          "rmse": 8.044103170804425
+        },
+        "independent_persistence": {
+          "bias": -0.40594675925925966,
+          "mae": 4.9140597222222215,
+          "rmse": 8.112225955147029
+        },
+        "independent_thermal": {
+          "bias": -0.5827015206942406,
+          "mae": 5.29471086873371,
+          "rmse": 8.044103170804366
+        },
+        "intervals": {
+          "coverage": 0.9328703703703703,
+          "episode_count": 48,
+          "whole_episodes_covered": 31,
+          "width_mean": 34.92897098904702,
+          "width_median": 34.95648717788714
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            -0.6568667620192504,
+            0.1287754984497642
+          ],
+          "improvement_mae": -0.2581887050386649
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            -0.2091690831426635,
+            0.4466785608996062
+          ],
+          "improvement_mae": 0.12246244147282286
+        },
+        "serving_selected": {
+          "bias": -0.3459204571299842,
+          "mae": 5.172248427260887,
+          "rmse": 7.653416551803165
+        }
+      },
+      "30": {
+        "candidate_persistence": {
+          "bias": -0.11015486111111114,
+          "mae": 6.228107175925926,
+          "rmse": 9.996818351500316
+        },
+        "candidate_ridge": {
+          "bias": -0.9002923784120462,
+          "mae": 6.708234822880581,
+          "rmse": 9.424586510970151
+        },
+        "candidate_thermal": {
+          "bias": -0.4435652336747093,
+          "mae": 6.838739029605252,
+          "rmse": 9.586787081357667
+        },
+        "independent_persistence": {
+          "bias": -0.11015486111111114,
+          "mae": 6.228107175925926,
+          "rmse": 9.996818351500316
+        },
+        "independent_thermal": {
+          "bias": -0.4435652336730829,
+          "mae": 6.838739029605318,
+          "rmse": 9.58678708135762
+        },
+        "intervals": {
+          "coverage": 0.9768518518518519,
+          "episode_count": 48,
+          "whole_episodes_covered": 39,
+          "width_mean": 49.84853189414879,
+          "width_median": 49.87333572045202
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            -1.0633223323237173,
+            0.12693298457045554
+          ],
+          "improvement_mae": -0.4801276469546547
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            -0.22507628055537765,
+            0.4860625674519091
+          ],
+          "improvement_mae": 0.13050420672473673
+        },
+        "serving_selected": {
+          "bias": -0.9002923784120462,
+          "mae": 6.708234822880581,
+          "rmse": 9.424586510970151
+        }
+      },
+      "5": {
+        "candidate_persistence": {
+          "bias": -0.0848726851851854,
+          "mae": 1.9196282407407408,
+          "rmse": 3.6879863840495917
+        },
+        "candidate_ridge": {
+          "bias": 0.26952911198365814,
+          "mae": 1.6111073065501935,
+          "rmse": 3.248858361799931
+        },
+        "candidate_thermal": {
+          "bias": -0.14617693300306817,
+          "mae": 1.9484097146487405,
+          "rmse": 3.6358009814728467
+        },
+        "independent_persistence": {
+          "bias": -0.0848726851851854,
+          "mae": 1.9196282407407408,
+          "rmse": 3.6879863840495917
+        },
+        "independent_thermal": {
+          "bias": -0.14617693300276824,
+          "mae": 1.948409714648738,
+          "rmse": 3.6358009814728356
+        },
+        "intervals": {
+          "coverage": 0.9699074074074074,
+          "episode_count": 48,
+          "whole_episodes_covered": 39,
+          "width_mean": 17.829245338063316,
+          "width_median": 17.829245338063316
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            0.16166758234583822,
+            0.46774293691422447
+          ],
+          "improvement_mae": 0.3085209341905472
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            0.19044346727682668,
+            0.49257906930761525
+          ],
+          "improvement_mae": 0.3373024080985442
+        },
+        "serving_selected": {
+          "bias": 0.26952911198365814,
+          "mae": 1.6111073065501935,
+          "rmse": 3.248858361799931
+        }
+      },
+      "simultaneous_intervals": {
+        "coverage": 0.9598765432098766,
+        "episode_count": 48,
+        "whole_episodes_covered": 31,
+        "width_mean": 34.20224940708638,
+        "width_median": 34.95648717788714
+      }
+    },
+    "steady_variation": {
+      "15": {
+        "candidate_persistence": {
+          "bias": -0.19002037037037048,
+          "mae": 1.9986425925925924,
+          "rmse": 2.452089868508236
+        },
+        "candidate_ridge": {
+          "bias": 0.2934088845270413,
+          "mae": 3.0693903342071063,
+          "rmse": 3.7152107700750867
+        },
+        "candidate_thermal": {
+          "bias": 0.17827302842849763,
+          "mae": 2.675703550741767,
+          "rmse": 3.289250318205248
+        },
+        "independent_persistence": {
+          "bias": -0.19002037037037048,
+          "mae": 1.9986425925925924,
+          "rmse": 2.452089868508236
+        },
+        "independent_thermal": {
+          "bias": 0.17827302842932172,
+          "mae": 2.675703550741819,
+          "rmse": 3.289250318205278
+        },
+        "intervals": {
+          "coverage": 1.0,
+          "episode_count": 24,
+          "whole_episodes_covered": 24,
+          "width_mean": 34.95648717788714,
+          "width_median": 34.95648717788714
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            -1.4182420296938523,
+            -0.7369359889086609
+          ],
+          "improvement_mae": -1.070747741614514
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            -0.7241473900969027,
+            -0.06770568809085854
+          ],
+          "improvement_mae": -0.39368678346528735
+        },
+        "serving_selected": {
+          "bias": 0.2934088845270413,
+          "mae": 3.0693903342071063,
+          "rmse": 3.7152107700750867
+        }
+      },
+      "30": {
+        "candidate_persistence": {
+          "bias": 0.047016203703703394,
+          "mae": 1.8168486111111106,
+          "rmse": 2.3009265857898296
+        },
+        "candidate_ridge": {
+          "bias": 0.7352135280118133,
+          "mae": 3.846937232028217,
+          "rmse": 4.6808497427033355
+        },
+        "candidate_thermal": {
+          "bias": 0.7417235955088985,
+          "mae": 3.6103862882319118,
+          "rmse": 4.417809216278241
+        },
+        "independent_persistence": {
+          "bias": 0.047016203703703394,
+          "mae": 1.8168486111111106,
+          "rmse": 2.3009265857898296
+        },
+        "independent_thermal": {
+          "bias": 0.7417235955104586,
+          "mae": 3.610386288232018,
+          "rmse": 4.417809216278458
+        },
+        "intervals": {
+          "coverage": 1.0,
+          "episode_count": 24,
+          "whole_episodes_covered": 24,
+          "width_mean": 49.873335720452026,
+          "width_median": 49.87333572045202
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            -2.3638232076318837,
+            -1.700987093381938
+          ],
+          "improvement_mae": -2.0300886209171067
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            -0.5257972768043674,
+            0.07581897729220782
+          ],
+          "improvement_mae": -0.23655094379619976
+        },
+        "serving_selected": {
+          "bias": 0.7352135280118133,
+          "mae": 3.846937232028217,
+          "rmse": 4.6808497427033355
+        }
+      },
+      "5": {
+        "candidate_persistence": {
+          "bias": 0.045850925925925816,
+          "mae": 0.9708861111111112,
+          "rmse": 1.2357357692064659
+        },
+        "candidate_ridge": {
+          "bias": 0.3666335464252229,
+          "mae": 1.0098688182022217,
+          "rmse": 1.2343881590935464
+        },
+        "candidate_thermal": {
+          "bias": 0.17358694619631107,
+          "mae": 1.0340095412812509,
+          "rmse": 1.2962451059509796
+        },
+        "independent_persistence": {
+          "bias": 0.045850925925925816,
+          "mae": 0.9708861111111112,
+          "rmse": 1.2357357692064659
+        },
+        "independent_thermal": {
+          "bias": 0.17358694619659745,
+          "mae": 1.0340095412812833,
+          "rmse": 1.296245105951014
+        },
+        "intervals": {
+          "coverage": 1.0,
+          "episode_count": 24,
+          "whole_episodes_covered": 24,
+          "width_mean": 17.829245338063316,
+          "width_median": 17.829245338063316
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            -0.16829337973356406,
+            0.09069983515045961
+          ],
+          "improvement_mae": -0.03898270709111055
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            -0.10611651357324964,
+            0.15090639492696964
+          ],
+          "improvement_mae": 0.024140723079061465
+        },
+        "serving_selected": {
+          "bias": 0.3666335464252229,
+          "mae": 1.0098688182022217,
+          "rmse": 1.2343881590935464
+        }
+      },
+      "simultaneous_intervals": {
+        "coverage": 1.0,
+        "episode_count": 24,
+        "whole_episodes_covered": 24,
+        "width_mean": 34.21968941213416,
+        "width_median": 34.95648717788714
+      }
+    },
+    "transition_variation": {
+      "15": {
+        "candidate_persistence": {
+          "bias": -0.24767777777777844,
+          "mae": 8.910825925925927,
+          "rmse": 12.82913891159352
+        },
+        "candidate_ridge": {
+          "bias": 0.16710084757384258,
+          "mae": 8.516096373840488,
+          "rmse": 11.67612767030658
+        },
+        "candidate_thermal": {
+          "bias": -0.8707355705140208,
+          "mae": 9.071027894264196,
+          "rmse": 12.441883509116437
+        },
+        "independent_persistence": {
+          "bias": -0.24767777777777844,
+          "mae": 8.910825925925927,
+          "rmse": 12.82913891159352
+        },
+        "independent_thermal": {
+          "bias": -0.870735570513112,
+          "mae": 9.071027894264162,
+          "rmse": 12.44188350911638
+        },
+        "intervals": {
+          "coverage": 0.7962962962962963,
+          "episode_count": 12,
+          "whole_episodes_covered": 1,
+          "width_mean": 34.846422422526665,
+          "width_median": 34.95648717788714
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            -0.5758049235449028,
+            1.3180269892215477
+          ],
+          "improvement_mae": 0.3947295520854377
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            -0.35953811967967997,
+            1.4547934717119557
+          ],
+          "improvement_mae": 0.554931520423675
+        },
+        "serving_selected": {
+          "bias": 0.16710084757384258,
+          "mae": 8.516096373840488,
+          "rmse": 11.67612767030658
+        }
+      },
+      "30": {
+        "candidate_persistence": {
+          "bias": -0.020472222222221684,
+          "mae": 11.12265,
+          "rmse": 14.712144853147686
+        },
+        "candidate_ridge": {
+          "bias": -1.7023497663004687,
+          "mae": 10.477745711347964,
+          "rmse": 13.330866593507686
+        },
+        "candidate_thermal": {
+          "bias": -1.1957386145804516,
+          "mae": 10.449343564946602,
+          "rmse": 13.256572562491389
+        },
+        "independent_persistence": {
+          "bias": -0.020472222222221684,
+          "mae": 11.12265,
+          "rmse": 14.712144853147686
+        },
+        "independent_thermal": {
+          "bias": -1.1957386145787463,
+          "mae": 10.449343564946576,
+          "rmse": 13.256572562491314
+        },
+        "intervals": {
+          "coverage": 0.9444444444444444,
+          "episode_count": 12,
+          "whole_episodes_covered": 7,
+          "width_mean": 49.774120415239075,
+          "width_median": 49.87333572045202
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            -0.7209110970037853,
+            1.9672212014908783
+          ],
+          "improvement_mae": 0.6449042886520344
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            -1.082447101179078,
+            1.0842113173055423
+          ],
+          "improvement_mae": -0.028402146401387718
+        },
+        "serving_selected": {
+          "bias": -1.7023497663004687,
+          "mae": 10.477745711347964,
+          "rmse": 13.330866593507686
+        }
+      },
+      "5": {
+        "candidate_persistence": {
+          "bias": -0.285133333333333,
+          "mae": 3.6146851851851856,
+          "rmse": 6.4261695535319285
+        },
+        "candidate_ridge": {
+          "bias": 0.5557907872518181,
+          "mae": 2.9353413391809626,
+          "rmse": 5.750773393993212
+        },
+        "candidate_thermal": {
+          "bias": -0.5012298561114734,
+          "mae": 3.597895969118412,
+          "rmse": 6.312710626737722
+        },
+        "independent_persistence": {
+          "bias": -0.285133333333333,
+          "mae": 3.6146851851851856,
+          "rmse": 6.4261695535319285
+        },
+        "independent_thermal": {
+          "bias": -0.5012298561111573,
+          "mae": 3.597895969118401,
+          "rmse": 6.312710626737704
+        },
+        "intervals": {
+          "coverage": 0.8981481481481481,
+          "episode_count": 12,
+          "whole_episodes_covered": 5,
+          "width_mean": 17.82924533806332,
+          "width_median": 17.829245338063316
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            0.37679056326410537,
+            0.992079872580381
+          ],
+          "improvement_mae": 0.6793438460042228
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            0.33342518690593015,
+            0.9939765300791135
+          ],
+          "improvement_mae": 0.6625546299374379
+        },
+        "serving_selected": {
+          "bias": 0.5557907872518181,
+          "mae": 2.9353413391809626,
+          "rmse": 5.750773393993212
+        }
+      },
+      "simultaneous_intervals": {
+        "coverage": 0.8796296296296297,
+        "episode_count": 12,
+        "whole_episodes_covered": 1,
+        "width_mean": 34.149929391943026,
+        "width_median": 34.95648717788714
+      }
+    },
+    "withheld_parameter_stress": {
+      "15": {
+        "candidate_persistence": {
+          "bias": -0.9960685185185193,
+          "mae": 6.748127777777778,
+          "rmse": 9.307015908979634
+        },
+        "candidate_ridge": {
+          "bias": -2.137600445147862,
+          "mae": 6.034116666788846,
+          "rmse": 8.388182172330062
+        },
+        "candidate_thermal": {
+          "bias": -1.8166165691233858,
+          "mae": 6.756408479187208,
+          "rmse": 9.076980925623507
+        },
+        "independent_persistence": {
+          "bias": -0.9960685185185193,
+          "mae": 6.748127777777778,
+          "rmse": 9.307015908979634
+        },
+        "independent_thermal": {
+          "bias": -1.8166165691224938,
+          "mae": 6.756408479187038,
+          "rmse": 9.076980925623356
+        },
+        "intervals": {
+          "coverage": 0.9351851851851852,
+          "episode_count": 12,
+          "whole_episodes_covered": 6,
+          "width_mean": 34.95648717788714,
+          "width_median": 34.95648717788714
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            0.19206719355984847,
+            1.2430454886427
+          ],
+          "improvement_mae": 0.7140111109889307
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            0.36072185004819,
+            1.0765458585670802
+          ],
+          "improvement_mae": 0.7222918123981911
+        },
+        "serving_selected": {
+          "bias": -2.137600445147862,
+          "mae": 6.034116666788846,
+          "rmse": 8.388182172330062
+        }
+      },
+      "30": {
+        "candidate_persistence": {
+          "bias": -0.5141796296296297,
+          "mae": 10.156081481481479,
+          "rmse": 13.141909150697442
+        },
+        "candidate_ridge": {
+          "bias": -3.3692468033713423,
+          "mae": 8.661319116117921,
+          "rmse": 11.565405779721315
+        },
+        "candidate_thermal": {
+          "bias": -2.061969511136183,
+          "mae": 9.684839977010585,
+          "rmse": 12.363460418737125
+        },
+        "independent_persistence": {
+          "bias": -0.5141796296296297,
+          "mae": 10.156081481481479,
+          "rmse": 13.141909150697442
+        },
+        "independent_thermal": {
+          "bias": -2.061969511134503,
+          "mae": 9.684839977010654,
+          "rmse": 12.363460418736908
+        },
+        "intervals": {
+          "coverage": 0.9629629629629629,
+          "episode_count": 12,
+          "whole_episodes_covered": 8,
+          "width_mean": 49.87333572045201,
+          "width_median": 49.87333572045202
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            0.8599482421103181,
+            2.1824538728067027
+          ],
+          "improvement_mae": 1.4947623653635602
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            0.5022492261509938,
+            1.5055195925192038
+          ],
+          "improvement_mae": 1.0235208608927342
+        },
+        "serving_selected": {
+          "bias": -3.3692468033713423,
+          "mae": 8.661319116117921,
+          "rmse": 11.565405779721315
+        }
+      },
+      "5": {
+        "candidate_persistence": {
+          "bias": -0.1460592592592602,
+          "mae": 2.1220555555555545,
+          "rmse": 3.1709987957120704
+        },
+        "candidate_ridge": {
+          "bias": -0.2109414321676313,
+          "mae": 1.4893502506153675,
+          "rmse": 2.470121401159951
+        },
+        "candidate_thermal": {
+          "bias": -0.43065176829342133,
+          "mae": 2.127723806914048,
+          "rmse": 3.108918928049516
+        },
+        "independent_persistence": {
+          "bias": -0.1460592592592602,
+          "mae": 2.1220555555555545,
+          "rmse": 3.1709987957120704
+        },
+        "independent_thermal": {
+          "bias": -0.4306517682931105,
+          "mae": 2.1277238069139837,
+          "rmse": 3.1089189280494756
+        },
+        "intervals": {
+          "coverage": 0.9814814814814815,
+          "episode_count": 12,
+          "whole_episodes_covered": 10,
+          "width_mean": 17.829245338063316,
+          "width_median": 17.829245338063316
+        },
+        "paired_vs_independent_persistence": {
+          "ci95": [
+            0.4182946223035392,
+            0.9108752512520001
+          ],
+          "improvement_mae": 0.6327053049401872
+        },
+        "paired_vs_independent_thermal": {
+          "ci95": [
+            0.42473830755586733,
+            0.9140101270897875
+          ],
+          "improvement_mae": 0.6383735562986159
+        },
+        "serving_selected": {
+          "bias": -0.2109414321676313,
+          "mae": 1.4893502506153675,
+          "rmse": 2.470121401159951
+        }
+      },
+      "simultaneous_intervals": {
+        "coverage": 0.9598765432098766,
+        "episode_count": 12,
+        "whole_episodes_covered": 6,
+        "width_mean": 34.21968941213416,
+        "width_median": 34.95648717788714
+      }
+    }
+  },
+  "model_sha256": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+  "observations_per_horizon": 432,
+  "protocol_sha256": "752d78bc916ec95d797d87165b7a39617437b447acc9d06939630a0d5a2730dd",
+  "scope": "single synthetic passive car only, not physical failure/fault or safety evidence"
+}

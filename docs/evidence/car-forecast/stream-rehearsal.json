@@ -1,0 +1,70 @@
+{
+  "scope": "one synthetic demonstration episode, loopback only; not an independent benchmark",
+  "seed": 90217,
+  "simulator": "generic-car-thermal-episodes-v1",
+  "model_id": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+  "selected_method": "ridge",
+  "served_horizons_s": [
+    5
+  ],
+  "abstained_horizons_s": [
+    15,
+    30
+  ],
+  "sample_count": 45,
+  "warmup_samples": 11,
+  "issued": 34,
+  "matured": 29,
+  "pending": 5,
+  "server_generations": 2,
+  "restart_after_sequence": 24,
+  "exact_ledger_survived_restart": true,
+  "duplicate_no_reissue": true,
+  "all_matured_match_frozen_origin_and_exact_target": true,
+  "actual_elapsed_s": 44.682,
+  "observed_send_interval_min_s": 1.0,
+  "observed_send_interval_max_s": 1.001,
+  "max_http_post_latency_ms": 16.815,
+  "observed_single_episode_mae_c": 1.6977952819042246,
+  "observed_single_episode_interval_hits": 29,
+  "anchor": {
+    "forecast_before_target": {
+      "vehicle_id": "car-demo",
+      "origin_sequence": 12,
+      "origin_sample_time_ms": 1800000012000,
+      "horizon_s": 5,
+      "target_sample_time_ms": 1800000017000,
+      "prediction_c": 85.05773489791336,
+      "lower_c": 76.1431122288817,
+      "upper_c": 93.97235756694502,
+      "model_id": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+      "status": "pending",
+      "actual_c": null,
+      "residual_c": null,
+      "actual_sequence": null
+    },
+    "exact_target_maturity": {
+      "vehicle_id": "car-demo",
+      "origin_sequence": 12,
+      "origin_sample_time_ms": 1800000012000,
+      "horizon_s": 5,
+      "target_sample_time_ms": 1800000017000,
+      "prediction_c": 85.05773489791336,
+      "lower_c": 76.1431122288817,
+      "upper_c": 93.97235756694502,
+      "model_id": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+      "status": "matured",
+      "actual_c": 84.5939,
+      "residual_c": -0.4638348979133582,
+      "actual_sequence": 17
+    }
+  },
+  "metrics": {
+    "vehicle_id": "car-demo",
+    "accepted": 45,
+    "duplicates": 1,
+    "conflicts": 0,
+    "gaps": 0
+  },
+  "field_validation": false
+}
