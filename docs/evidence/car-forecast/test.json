@@ -1,0 +1,126 @@
+{
+  "episodes": 40,
+  "frozen_sha256": "dca9588f4b67fd0f9d1eb3e090dca1b7fbe68be55d5086b6a95ca11b0d062d78",
+  "model_sha256": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+  "origins_per_episode": 9,
+  "result": {
+    "15": {
+      "coverage_all_origins_per_episode": 0.875,
+      "coverage_per_origin": 0.9861111111111112,
+      "mean_width_c": 34.95648717788715,
+      "methods": {
+        "persistence": {
+          "bias_c": -0.2460494444444444,
+          "mae_c": 4.237194444444445,
+          "rmse_c": 6.137134305099844
+        },
+        "ridge": {
+          "bias_c": 0.20894298373631473,
+          "mae_c": 3.3804518447793668,
+          "rmse_c": 5.028607204643103
+        },
+        "thermal": {
+          "bias_c": 0.30443431937775295,
+          "mae_c": 4.306964229982899,
+          "rmse_c": 6.130499951064909
+        }
+      },
+      "paired_selected_minus_baseline": {
+        "persistence": {
+          "bootstrap95_episode_ci_c": [
+            -1.1693100848424147,
+            -0.5632746790659517
+          ],
+          "delta_mae_c": -0.8567425996650779
+        },
+        "thermal": {
+          "bootstrap95_episode_ci_c": [
+            -1.209843570294485,
+            -0.656977755413159
+          ],
+          "delta_mae_c": -0.926512385203532
+        }
+      }
+    },
+    "30": {
+      "coverage_all_origins_per_episode": 0.95,
+      "coverage_per_origin": 0.9944444444444445,
+      "mean_width_c": 49.873335720452026,
+      "methods": {
+        "persistence": {
+          "bias_c": -0.46982611111111117,
+          "mae_c": 7.218668888888889,
+          "rmse_c": 9.651963313872123
+        },
+        "ridge": {
+          "bias_c": 0.3490181850118615,
+          "mae_c": 6.356033262892205,
+          "rmse_c": 8.196454101466633
+        },
+        "thermal": {
+          "bias_c": 0.5685447666815596,
+          "mae_c": 7.691534900312769,
+          "rmse_c": 9.95911061809405
+        }
+      },
+      "paired_selected_minus_baseline": {
+        "persistence": {
+          "bootstrap95_episode_ci_c": [
+            -1.3150804518325427,
+            -0.43395500997773406
+          ],
+          "delta_mae_c": -0.8626356259966854
+        },
+        "thermal": {
+          "bootstrap95_episode_ci_c": [
+            -1.7926406265011914,
+            -0.8729760448395274
+          ],
+          "delta_mae_c": -1.3355016374205655
+        }
+      }
+    },
+    "5": {
+      "coverage_all_origins_per_episode": 0.925,
+      "coverage_per_origin": 0.9916666666666667,
+      "mean_width_c": 17.829245338063316,
+      "methods": {
+        "persistence": {
+          "bias_c": -0.10507388888888854,
+          "mae_c": 1.6640027777777782,
+          "rmse_c": 2.593004596527186
+        },
+        "ridge": {
+          "bias_c": 0.15200538445582407,
+          "mae_c": 1.062530803461785,
+          "rmse_c": 1.9459813811250932
+        },
+        "thermal": {
+          "bias_c": 0.08585162170521161,
+          "mae_c": 1.6442738411577253,
+          "rmse_c": 2.5646789447240153
+        }
+      },
+      "paired_selected_minus_baseline": {
+        "persistence": {
+          "bootstrap95_episode_ci_c": [
+            -0.7541069341626471,
+            -0.44937016137451513
+          ],
+          "delta_mae_c": -0.6014719743159935
+        },
+        "thermal": {
+          "bootstrap95_episode_ci_c": [
+            -0.7294128490992948,
+            -0.43356343418495913
+          ],
+          "delta_mae_c": -0.5817430376959405
+        }
+      }
+    }
+  },
+  "scope": "one archetype, synthetic in-generator trips only",
+  "selected": "ridge",
+  "test_seed_start": 3000,
+  "test_seed_stop_exclusive": 3040
+}

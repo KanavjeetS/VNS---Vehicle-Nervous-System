@@ -44,17 +44,27 @@ def _check_subset(subset: str) -> None:
 
 def read_cycles(path: Path) -> pd.DataFrame:
     """Read one ``train_FD00x.txt`` / ``test_FD00x.txt`` file and validate its shape and order."""
-    frame = pd.read_csv(path, sep=r"\s+", header=None, engine="python")
+    frame = pd.read_csv(path, sep=r"\s+", header=None, engine="c")
     if frame.shape[1] != len(COLUMNS):
         raise ValueError(f"{path.name}: expected {len(COLUMNS)} columns, found {frame.shape[1]}")
     frame.columns = pd.Index(COLUMNS)
     if not all(pd.api.types.is_numeric_dtype(frame[c]) for c in COLUMNS):
         raise ValueError(f"{path.name}: non-numeric values found")
-    if frame.isna().to_numpy().any():
-        raise ValueError(f"{path.name}: missing values found")
+    if not np.isfinite(frame.to_numpy(dtype=np.float64)).all():
+        raise ValueError(f"{path.name}: non-finite or missing values found")
+    for column in ("unit", "cycle"):
+        ids = frame[column].to_numpy(dtype=np.float64)
+        # Exact integers avoid silently truncating identifiers or losing identity through
+        # float-backed parsing. C-MAPSS identifiers are small positive integers.
+        if not ((ids >= 1) & (ids < 2**53) & (ids == np.floor(ids))).all():
+            raise ValueError(f"{path.name}: {column} must contain positive exact integers")
+
     frame["unit"] = frame["unit"].astype(np.int64)
     frame["cycle"] = frame["cycle"].astype(np.int64)
-    steps = frame.groupby("unit")["cycle"].diff().dropna()
+    groups = frame.groupby("unit")["cycle"]
+    if (groups.first() != 1).any():
+        raise ValueError(f"{path.name}: cycles must start at 1 within each unit")
+    steps = groups.diff().dropna()
     if (steps != 1).any():
         raise ValueError(f"{path.name}: cycles must increase by 1 within each unit")
     return frame
@@ -62,12 +72,12 @@ def read_cycles(path: Path) -> pd.DataFrame:
 
 def read_rul(path: Path) -> np.ndarray:
     """Read the ``RUL_FD00x.txt`` ground-truth file (one integer per test unit)."""
-    values = pd.read_csv(path, sep=r"\s+", header=None, engine="python")
+    values = pd.read_csv(path, sep=r"\s+", header=None, engine="c")
     if values.shape[1] != 1:
         raise ValueError(f"{path.name}: expected a single column of RUL values")
     rul = values.iloc[:, 0].to_numpy(dtype=np.float64)
-    if (rul < 0).any():
-        raise ValueError(f"{path.name}: RUL values must be non-negative")
+    if not (np.isfinite(rul) & (rul >= 0) & (rul == np.floor(rul))).all():
+        raise ValueError(f"{path.name}: RUL values must be finite non-negative integers")
     return rul
 
 
@@ -82,4 +92,7 @@ def load_subset(data_dir: Path, subset: str) -> CmapssSubset:
         raise ValueError(
             f"{subset}: {n_test_units} test units but {len(test_rul)} ground-truth RUL values"
         )
+    # The official RUL file has no IDs: line i belongs to test unit i (one-based).
+    if not np.array_equal(np.sort(test["unit"].unique()), np.arange(1, n_test_units + 1)):
+        raise ValueError(f"{subset}: test engine IDs must be contiguous from 1 for RUL alignment")
     return CmapssSubset(name=subset, train=train, test=test, test_rul=test_rul)

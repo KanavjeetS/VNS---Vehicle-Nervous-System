@@ -1,0 +1,22 @@
+{
+  "same_single_virtual_car_in_both_experiments": true,
+  "interrupted_after_sequence": 19,
+  "worker_restart_state_equal": true,
+  "default_new_feeder_refused_existing_id": 1,
+  "resumed_final_sequence": 46,
+  "uninterrupted_control_frames": 46,
+  "normalized_timebase": "compared interval offsets, not two independent physical clocks",
+  "disagreements": [],
+  "durable_receipts": {
+    "vehicle_id": "replay-car",
+    "accepted": 46,
+    "duplicates": 0,
+    "conflicts": 0,
+    "gaps": 0
+  },
+  "observed_flags": {
+    "virtual_heat_threshold": 9,
+    "virtual_voltage_threshold": 6
+  },
+  "scope": "local simulated telemetry; no network provider or hardware"
+}

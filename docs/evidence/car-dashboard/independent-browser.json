@@ -1,0 +1,71 @@
+{
+  "rendered_browser": "actual headless Chromium on local loopback",
+  "vehicle_count": 1,
+  "external_attempts": [],
+  "script_errors": [],
+  "readings": [
+    {
+      "label": "persistent_last_frame",
+      "state": "Stale \u00b7 last reading",
+      "sequence": "#48",
+      "coolant_c": "86.7",
+      "battery_v": "13.92",
+      "diagnostics": "No virtual threshold crossed\nRule set: generic-car-virtual-rules-v1. These are simulated threshold flags, not calibrated failure probabilities.",
+      "observation": "RECEIVED 14:44:00 UTC"
+    },
+    {
+      "label": "live_49",
+      "state": "Live \u00b7 simulated",
+      "sequence": "#49",
+      "coolant_c": "89.1",
+      "battery_v": "13.80",
+      "diagnostics": "No virtual threshold crossed\nRule set: generic-car-virtual-rules-v1. These are simulated threshold flags, not calibrated failure probabilities.",
+      "observation": "RECEIVED 14:45:17 UTC"
+    },
+    {
+      "label": "live_50",
+      "state": "Live \u00b7 simulated",
+      "sequence": "#50",
+      "coolant_c": "117.4",
+      "battery_v": "13.60",
+      "diagnostics": "Review simulated anomaly\nSimulated coolant exceeded the temperature threshold.\nRule set: generic-car-virtual-rules-v1. These are simulated threshold flags, not calibrated failure probabilities.",
+      "observation": "RECEIVED 14:45:18 UTC"
+    },
+    {
+      "label": "live_51",
+      "state": "Live \u00b7 simulated",
+      "sequence": "#51",
+      "coolant_c": "89.6",
+      "battery_v": "10.40",
+      "diagnostics": "Review simulated anomaly\nSimulated battery voltage fell below the configured threshold.\nRule set: generic-car-virtual-rules-v1. These are simulated threshold flags, not calibrated failure probabilities.",
+      "observation": "RECEIVED 14:45:19 UTC"
+    },
+    {
+      "label": "live_52",
+      "state": "Live \u00b7 simulated",
+      "sequence": "#52",
+      "coolant_c": "88.1",
+      "battery_v": "13.90",
+      "diagnostics": "No virtual threshold crossed\nRule set: generic-car-virtual-rules-v1. These are simulated threshold flags, not calibrated failure probabilities.",
+      "observation": "RECEIVED 14:45:20 UTC"
+    },
+    {
+      "label": "stale",
+      "state": "Stale \u00b7 last reading",
+      "sequence": "#52",
+      "coolant_c": "88.1",
+      "battery_v": "13.90",
+      "diagnostics": "No virtual threshold crossed\nRule set: generic-car-virtual-rules-v1. These are simulated threshold flags, not calibrated failure probabilities.",
+      "observation": "RECEIVED 14:45:20 UTC"
+    },
+    {
+      "label": "disconnected",
+      "state": "Disconnected",
+      "sequence": "#52",
+      "coolant_c": "88.1",
+      "battery_v": "13.90",
+      "diagnostics": "No virtual threshold crossed\nRule set: generic-car-virtual-rules-v1. These are simulated threshold flags, not calibrated failure probabilities.",
+      "observation": "LAST OBSERVED \u00b7 NOT LIVE"
+    }
+  ]
+}

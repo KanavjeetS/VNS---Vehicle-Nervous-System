@@ -4,6 +4,19 @@
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.13-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+## Watch one virtual car
+
+[Start the live local demo](docs/car-twin.md#run-locally): a simulated passenger car streams
+one set of readings per second over HTTP into a vehicle-scoped SQLite history. Its dashboard
+shows speed, coolant, voltage, engine load, stale frames and the rules behind each flag.
+No physical vehicle is connected. The car twin does **not** use the NASA turbofan model.
+[Actual browser captures and independent stream checks](docs/evidence/car-dashboard/README.md).
+An opt-in, separate [virtual coolant forecast](docs/evidence/car-forecast/README.md)
+issues only a 5-second learned point estimate and broad synthetic interval; 15/30-second
+forecasts abstain after the independently sealed comparison failed to establish their benefit.
+
+## Separate turbofan research benchmark
+
 **Problem.** Engines and other vehicle components degrade gradually and then fail. Predictive
 maintenance tries to estimate the **remaining useful life (RUL)**, the number of operating
 cycles left before failure, from sensor readings, so that parts are serviced before they break
@@ -14,11 +27,24 @@ turbofan run-to-failure benchmark. It downloads the data with checksum verificat
 normalises for flight conditions, trains three models and scores each on the four official test
 sets with RMSE and the PHM08 (NASA) scoring function.
 
-**Headline result (from [`results/RESULTS.md`](results/RESULTS.md)):** on FD001's 100 official
+**Historical v1 result (from [`results/RESULTS.md`](results/RESULTS.md)):** on FD001's 100 official
 test engines, gradient boosting on 30-cycle window statistics predicts RUL with an **RMSE of 13.5
 cycles**. The 1D-CNN reaches 17.1 ± 0.4 over 5 seeds.
 
 ## Results
+
+**Scope:** this is a simulated turbofan research benchmark, not evidence of safe maintenance
+decisions for real cars or aircraft. Neither the official test nor repeated seeds constitute
+an independent fleet validation. The table below is the checked-in *historical* result.
+Its CNN stopped on disjoint validation engines, but their rows contributed to preprocessing.
+The current `engine-isolated-v2` protocol fixes this by learning CNN condition clusters and
+sensor scales exclusively on fit-engine IDs, using the frozen transform on validation and
+official test data. Fixed-parameter ridge and GBM still use all training data, as before.
+Each new report lists exact CNN fit/validation IDs and the three input SHA-256 digests.
+Do not relabel historical numbers as v2. These are comparisons of complete pipelines:
+the fixed-parameter baselines use 100% of training engines, while the CNN uses the fit
+engines for weight updates and the rest for early stopping. This is not a controlled
+comparison of model architectures under an identical training budget.
 
 One prediction per test engine (the window ending at its last observed cycle), scored against
 the official uncapped `RUL_FD00x.txt` ground truth. Lower is better for both metrics. The NASA
@@ -108,8 +134,8 @@ it): with four OpenMP threads, scikit-learn's gradient boosting was about 100 ti
 
 ## Serving predictions
 
-A small FastAPI service exposes the FD001 gradient-boosting model, so a maintenance system can
-send an engine's recent cycles and get its predicted RUL back.
+A small FastAPI service exposes the FD001 gradient-boosting model for research. Send recent
+simulated engine cycles to retrieve an RUL estimate. Serving and artifact training do not load JAX.
 
 ```bash
 make model                # train on FD001 -> artifacts/model.joblib (+ .sha256, .json card)
@@ -130,6 +156,8 @@ docker run -p 8000:8000 -v "$PWD/artifacts:/models:ro" vns-rul
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | Liveness plus the loaded model's card (subset, window, RUL cap, training engines) |
+| `GET /ready` | Returns 503 without a validated model; otherwise returns its artifact digest and training card. |
+| `GET /metrics` | Process-local counters for requests, rejected inputs, padding and out-of-range readings; reset on restart. |
 | `POST /predict` | Body `{"cycles": [{"setting_1": ..., "setting_2": ..., "setting_3": ..., "s1": ..., "s21": ...}, ...]}`, oldest cycle first. Returns predicted RUL after the last cycle. |
 
 Input handling: 1 to 1,000 cycles per request, exactly the 24 named fields per cycle, finite
@@ -137,7 +165,7 @@ numbers only (malformed input gets HTTP 422), request bodies over 1 MB get HTTP 
 Histories shorter than 30 cycles are left-padded, and the response says so (`"padded": true`).
 The service refuses to start if the model's SHA-256 sidecar is missing or does not match. It is
 read-only and has no authentication; put it behind your own gateway before exposing it beyond
-localhost. A recorded session with three real test engines is in
+localhost. A recorded session with three simulated benchmark engines is in
 [`docs/api-demo.md`](docs/api-demo.md).
 
 ## Data, credit and licence
@@ -168,10 +196,14 @@ localhost. A recorded session with three real test engines is in
 - **Capped labels, uncapped truth.** Training labels are capped at 125 cycles, so the models
   learn to predict at most about 125 (the CNN output is clipped to 125). Test engines with a larger true RUL contribute error by design.
   Some papers also cap the test truth, which gives lower RMSE than reported here.
-- **Point estimates only.** There are no prediction intervals or calibrated uncertainty yet.
+- **Served model: point estimates only.** A [separate, preregistered split-conformal study](docs/evidence/fd001-conformal/README.md)
+  reached 100/100 coverage on FD001 at a 90% nominal target, but mean interval width was
+  approximately **176 cycles**. Such broad intervals are not an actionable precision claim.
+  They are not implemented as confidence on the served model or on the car simulator.
 - **Download path.** The download and extraction code is covered by tests with local archives
-  (nested zips, path traversal, checksum mismatch). The live NASA URL could not be reached from
-  the machine that produced these results, so the files were verified from a local copy.
+  (nested zips, path traversal, checksum mismatch). The historical run used a matching local copy. The
+  [FD002 independent replication](docs/evidence/fd002/README.md) fetched the catalog-listed
+  archive and verified all 12 hashes; the public test-set replication is not field validation.
 - **Model files are pickles.** `joblib` files can run code when loaded. The checksum sidecar
   catches truncated or swapped files, not a malicious file shipped with a matching checksum,
   so only serve models you trained yourself.
@@ -183,7 +215,7 @@ localhost. A recorded session with three real test engines is in
 src/vns/            Python package (pipeline, models, CLI, FastAPI service)
 tests/              pytest suite (synthetic C-MAPSS-format fixtures)
 results/            committed results.json, RESULTS.md and the training log
-docs/api-demo.md    recorded API session on real FD001 test engines
+docs/api-demo.md    recorded API session on simulated FD001 test engines
 scripts/            helper to build a /predict request from a test engine
 Dockerfile          non-root inference image (model mounted at /models)
 Makefile            setup / check / data / results targets

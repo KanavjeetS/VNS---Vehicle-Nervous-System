@@ -1,0 +1,40 @@
+{
+  "state": "Live \u00b7 simulated",
+  "sequence": "#65",
+  "timestamp": "08:01:07 UTC",
+  "received": "2026-12-27T15:16:24.238+00:00",
+  "forecast_text": "Origin #65 \u00b7 5 s: 105.8 \u00b0C\n\nSynthetic calibration range: 96.9\u2013114.7 \u00b0C; not a real-car confidence interval.\n\nLatest matured origin #60: 110.4 forecast / 106.9 \u00b0C later observed (error -3.5 \u00b0C).\n\nStored predictions, not live vehicle readings. Longer horizons abstain; no maintenance or safety recommendation.",
+  "origin65": {
+    "vehicle_id": "review-car",
+    "origin_sequence": 65,
+    "origin_sample_time_ms": 1800000067000,
+    "horizon_s": 5,
+    "target_sample_time_ms": 1800000072000,
+    "prediction_c": 105.80818953973716,
+    "lower_c": 96.8935668707055,
+    "upper_c": 114.72281220876881,
+    "model_id": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+    "status": "pending",
+    "actual_c": null,
+    "residual_c": null,
+    "actual_sequence": null
+  },
+  "matured_origin60": {
+    "vehicle_id": "review-car",
+    "origin_sequence": 60,
+    "origin_sample_time_ms": 1800000062000,
+    "horizon_s": 5,
+    "target_sample_time_ms": 1800000067000,
+    "prediction_c": 110.41060887862062,
+    "lower_c": 101.49598620958896,
+    "upper_c": 119.32523154765228,
+    "model_id": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+    "status": "matured",
+    "actual_c": 106.9,
+    "residual_c": -3.5106088786206158,
+    "actual_sequence": 65
+  },
+  "external_attempts": [],
+  "script_errors": [],
+  "recorded_by": "actual headless Chromium loopback on frozen exact candidate"
+}

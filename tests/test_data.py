@@ -46,3 +46,32 @@ def test_negative_rul_is_rejected(tmp_path: Path) -> None:
     path.write_text("3\n-1\n")
     with pytest.raises(ValueError, match="non-negative"):
         read_rul(path)
+
+
+@pytest.mark.parametrize(("column", "value"), [(0, "1.5"), (0, "0"), (1, "1.3"), (5, "inf")])
+def test_inexact_ids_and_nonfinite_sensors_are_rejected(
+    tmp_path: Path, column: int, value: str
+) -> None:
+    row = ["1", "1"] + ["0"] * 24
+    row[column] = value
+    path = tmp_path / "train_FD001.txt"
+    path.write_text(" ".join(row) + "\n")
+    with pytest.raises(ValueError, match=r"exact integers|non-finite"):
+        read_cycles(path)
+
+
+@pytest.mark.parametrize("value", ["inf", "2.5"])
+def test_invalid_rul_is_rejected(tmp_path: Path, value: str) -> None:
+    path = tmp_path / "RUL_FD001.txt"
+    path.write_text(value + "\n")
+    with pytest.raises(ValueError, match="finite non-negative integers"):
+        read_rul(path)
+
+
+def test_invalid_test_engine_alignment_is_rejected(synthetic_dir: Path) -> None:
+    test_file = synthetic_dir / "test_FD001.txt"
+    data = read_cycles(test_file)
+    data["unit"] += 10
+    data.to_csv(test_file, sep=" ", header=False, index=False)
+    with pytest.raises(ValueError, match="contiguous from 1"):
+        load_subset(synthetic_dir, "FD001")

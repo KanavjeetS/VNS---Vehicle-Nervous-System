@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-12-27T14:46:04.811Z",
+  "simulatorCadenceSeconds": 1,
+  "source": "temporary virtual-car SQLite and fresh localhost ASGI service; desktop/mobile headless Chromium; read-only browser",
+  "screens": {
+    "desktop": [
+      1000,
+      830
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "actual": {
+    "frame": "#20",
+    "temp": "113.3",
+    "speed": "31.2",
+    "diagnostic": "Review simulated anomalySimulated coolant exceeded the temperature threshold.Rule set: generic-car-virtual-rules-v1. These are simulated threshold flags, not calibrated failure probabilities.",
+    "chartPoints": 20
+  },
+  "checks": {
+    "empty_waiting": true,
+    "live_matches_frame": true,
+    "stale_when_stream_stops": true,
+    "unseen_vehicle_clears_prior_values": true,
+    "disconnected": true,
+    "no_mobile_horizontal_overflow": true
+  },
+  "browser": "151.0.7922.34",
+  "page_errors": []
+}

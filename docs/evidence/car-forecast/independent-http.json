@@ -1,0 +1,100 @@
+{
+  "all_model_artifacts_verified_by_hash": true,
+  "cadence_median_s": 1.0000086260115495,
+  "candidate_commit": "31e179ff96175c83a9d57f74e8fc8cd632d00a70",
+  "candidate_tree": "b44fd39a44c84fd62eb9ebdd1df582c551db265e",
+  "counter_snapshot": {
+    "accepted": 50,
+    "conflicts": 1,
+    "duplicates": 1,
+    "gaps": 1,
+    "vehicle_id": "review-car"
+  },
+  "elapsed_s": 49.0001014520094,
+  "forecasts": 34,
+  "matured_max_absolute_residual_error": 0.0,
+  "model_disabled_after_seq45": true,
+  "model_id": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+  "model_output_exact_parity": true,
+  "origin12_milestones": [
+    {
+      "origin12_statuses": {
+        "5": "pending"
+      },
+      "seq": 12
+    },
+    {
+      "origin12_statuses": {
+        "5": "matured"
+      },
+      "seq": 17
+    },
+    {
+      "origin12_statuses": {
+        "5": "matured"
+      },
+      "seq": 27
+    },
+    {
+      "origin12_statuses": {
+        "5": "matured"
+      },
+      "seq": 42
+    }
+  ],
+  "post_latency_ms_median": 4.454352,
+  "post_latency_ms_p95": 14.192562,
+  "published_horizons": [
+    5
+  ],
+  "scope": "synthetic local one-car real wall-clock stream; forecasts are not automotive safety, physical validation or control",
+  "server_process_epochs": [
+    {
+      "enabled": true,
+      "health": {
+        "diagnostic_recipe": "generic-car-virtual-rules-v1",
+        "forecast_model_id": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+        "forecast_policy": "5-second only; 15 and 30 seconds abstain",
+        "intended_use": "synthetic_observation_only",
+        "simulation": "generic-car-twin-v1",
+        "status": "ok"
+      },
+      "pid": 6,
+      "startup_s": 0.525857218
+    },
+    {
+      "enabled": true,
+      "health": {
+        "diagnostic_recipe": "generic-car-virtual-rules-v1",
+        "forecast_model_id": "974247539c2d195930f559b6f81b25ff8e21b45cff497d4412a4c418d0dc6a7c",
+        "forecast_policy": "5-second only; 15 and 30 seconds abstain",
+        "intended_use": "synthetic_observation_only",
+        "simulation": "generic-car-twin-v1",
+        "status": "ok"
+      },
+      "pid": 8,
+      "startup_s": 0.367242742
+    },
+    {
+      "enabled": false,
+      "health": {
+        "diagnostic_recipe": "generic-car-virtual-rules-v1",
+        "intended_use": "synthetic_observation_only",
+        "simulation": "generic-car-twin-v1",
+        "status": "ok"
+      },
+      "pid": 10,
+      "startup_s": 0.422301559
+    }
+  ],
+  "sqlite_integrity": "ok",
+  "status_counts": {
+    "matured": 32,
+    "missed": 2
+  },
+  "time_gap_at_seq49": true,
+  "unpublished_horizons": [
+    15,
+    30
+  ]
+}

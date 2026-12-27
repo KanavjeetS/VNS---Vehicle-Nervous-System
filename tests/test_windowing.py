@@ -79,3 +79,31 @@ def test_window_statistics_single_step_has_zero_slope() -> None:
     assert np.all(stats[:, -3:] == 0.0)
     with pytest.raises(ValueError, match="shape"):
         window_statistics(np.ones((2, 3)))
+
+
+def test_batched_statistics_match_analytic_reference_across_boundary() -> None:
+    # The array exceeds the 4 MiB float64 staging budget: compare independent, per-sensor
+    # formulas on both sides of the batch boundary, including the final partial batch.
+    rng = np.random.default_rng(8142)
+    x = rng.normal(size=(2810, 24, 8)).astype(np.float32)
+    actual = window_statistics(x)
+    for idx in (0, 2729, 2730, 2731, 2809):
+        v = x[idx].astype(np.float64)
+        t = np.arange(len(v), dtype=np.float64) - (len(v) - 1) / 2
+        ref = np.concatenate([v[-1], v.mean(0), v.std(0), v.min(0), v.max(0), (t @ v) / (t @ t)])
+        np.testing.assert_allclose(actual[idx], ref, rtol=1e-12, atol=1e-12)
+    assert window_statistics(x[:0]).shape == (0, 48)
+
+
+def test_batched_features_are_byte_identical_to_previous_full_width_implementation() -> None:
+    # Freeze historical float64 arithmetic. Multiple batches plus numerical cancellation
+    # exercise equivalence, not just tolerances against a textbook slope.
+    x = np.random.default_rng(8301).normal(1e6, 25, (1261, 30, 14)).astype(np.float32)
+    bulk = x.astype(np.float64)
+    t = np.arange(bulk.shape[1], dtype=np.float64)
+    t -= t.mean()
+    slope = np.einsum("t,ntf->nf", t, bulk - bulk.mean(axis=1, keepdims=True)) / np.sum(t**2)
+    old = np.concatenate(
+        [bulk[:, -1], bulk.mean(1), bulk.std(1), bulk.min(1), bulk.max(1), slope], axis=1
+    )
+    assert window_statistics(x).tobytes() == old.tobytes()

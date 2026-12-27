@@ -1,0 +1,141 @@
+{
+  "revision": "f3ac080010424926768def0c6aa2efc1241bec8d",
+  "fixture_sha": "fa80d695e7f8869c1ebdf3e695fcb52faeb7d1bcbe52a44e25bf72b3ca7459c7",
+  "health": {
+    "status": "ok",
+    "simulation": "generic-car-twin-v1",
+    "diagnostic_recipe": "generic-car-virtual-rules-v1",
+    "intended_use": "synthetic_observation_only"
+  },
+  "simulation_only": true,
+  "start_received_at": "2026-12-27T14:43:48.341+00:00",
+  "end_received_at": "2026-12-27T14:44:00.676+00:00",
+  "wall_s": 12.338560306001455,
+  "n_201": 48,
+  "classification": {
+    "normal": {
+      "correct": 32,
+      "n": 32
+    },
+    "heating": {
+      "correct": 8,
+      "n": 8
+    },
+    "voltage_sag": {
+      "correct": 8,
+      "n": 8
+    }
+  },
+  "all_research_only": true,
+  "rules": [
+    "generic-car-virtual-rules-v1"
+  ],
+  "episode_onset_delay_ticks": {
+    "heating": 0,
+    "voltage_sag": 0
+  },
+  "planned_cadence_ms": 250,
+  "actual_interarrival_ms_excl_restart": {
+    "n": 46,
+    "p50": 250.00159,
+    "p95": 250.64354,
+    "max": 250.82153
+  },
+  "wall_request_rtt_ms": {
+    "n": 48,
+    "p50": 3.42707,
+    "p95": 12.30941,
+    "max": 13.42619
+  },
+  "worker_rss_kib": {
+    "n": 48,
+    "p50": 45352.0,
+    "p95": 45572.0,
+    "max": 45576
+  },
+  "cpu_seconds_segments": [
+    0.11,
+    0.12
+  ],
+  "negative_cases": [
+    {
+      "name": "exact retry",
+      "observed": 200,
+      "expected": 200,
+      "state_unchanged": true,
+      "ok": true
+    },
+    {
+      "name": "conflicting old event",
+      "observed": 409,
+      "expected": 409,
+      "state_unchanged": true,
+      "ok": true
+    },
+    {
+      "name": "out of order future sequence",
+      "observed": 409,
+      "expected": 409,
+      "state_unchanged": true,
+      "ok": true
+    },
+    {
+      "name": "missing required coolant",
+      "observed": 422,
+      "expected": 422,
+      "state_unchanged": true,
+      "ok": true
+    },
+    {
+      "name": "wrong vehicle at non-initial sequence",
+      "observed": 409,
+      "expected": 409,
+      "state_unchanged": true,
+      "ok": true
+    },
+    {
+      "name": "restart exact replay",
+      "observed": 200,
+      "expected": 200,
+      "state_unchanged": true,
+      "ok": true
+    },
+    {
+      "name": "time rollback on next seq",
+      "observed": 409,
+      "expected": 409,
+      "state_unchanged": true,
+      "ok": true
+    },
+    {
+      "name": "nonfinite battery",
+      "observed": 422,
+      "expected": 422,
+      "state_unchanged": true,
+      "ok": true
+    }
+  ],
+  "restart": {
+    "last_sequence": 24,
+    "identical": true,
+    "counters_identical": true,
+    "duration_seconds": 0.5849494279973442
+  },
+  "final_sequence": 48,
+  "final_history_sorted_consecutive": true,
+  "history_count": 48,
+  "durable_metrics": {
+    "vehicle_id": "review-car-one",
+    "accepted": 48,
+    "duplicates": 2,
+    "conflicts": 2,
+    "gaps": 1
+  },
+  "unknown_vehicle_http": 404,
+  "sqlite_counts_all_samples_vehicles": [
+    48,
+    1
+  ],
+  "independent_annotated_labels": "constructed simulated conditions, threshold contract check; not real physical fault labels nor fitted ML",
+  "caveats": "only 1 vehicle; pacing paused across planned restart; loopback is not hosted staging or production"
+}
