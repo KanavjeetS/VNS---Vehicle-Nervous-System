@@ -154,3 +154,18 @@ benchmark did not establish improvement. No issuance with a missing model or uns
 sampling cadence. The wider research intervals are not reliable real-car confidence
 ranges, and no field or safety claim is made. Full adverse results and the separate
 simulation-native study are [recorded here](evidence/car-forecast/README.md).
+
+### Disposable packaged smoke (CI)
+
+After building the existing `Dockerfile`, run `bash scripts/smoke_packaged_twin.sh vns-rul:ci`
+with an image tagged `vns-rul:ci`. It uses that exact local image ID (`--pull never`),
+non-root installed wheel, network namespace with no external networking, Uvicorn bound to
+container loopback and no published ports, read-only root, and a disposable writable SQLite
+bind directory. The frozen forecast JSON is mounted read-only and its SHA-256 pin checked
+both outside and inside the container. The real packaged HTTP client emits 18 synthetic
+frames at one-second cadence, stores origin 12 before its target, stops/removes the first
+container and starts a second using the same image/model/store, then checks exact maturity
+at frame 17. It also checks invalid/duplicate/conflict/gap writes, no longer forecast
+issuance, actual model identity, database integrity and packaged dashboard asset hashes.
+The trap removes the disposable twin container and temporary storage. This is a local
+container evidence gate, not an authenticated service, a deployed vehicle or fleet.
