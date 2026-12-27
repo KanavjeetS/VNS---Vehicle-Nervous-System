@@ -1,0 +1,184 @@
+{
+  "baseline": "a4323d015317cb96b2b3c66d805385c0890a1788",
+  "protocol_sha256": "092a9de39c4a2c6c130d5ea7c9c24a0a44f17103f12d3a97de6388ee9e85b55d",
+  "source": "Original VNS review cache of NASA C-MAPSS simulation. All 12 raw byte hashes verified against baseline src/vns/download.py; raw text not redistributed. Official test is public and not a previously unseen benchmark.",
+  "default_locked_bulk": "Repository-locked scikit-learn1.10.0 and NumPy2.5.5 bulk training, Python3.12, OMP=1: killed by runtime signal 9 in two runs before fit. Exit137 does not by itself prove memory exhaustion.",
+  "default_unlocked": {
+    "protocol_sha": "092a9de39c4a2c6c130d5ea7c9c24a0a44f17103f12d3a97de6388ee9e85b55d",
+    "packages": {
+      "scikit-learn": "1.8.0",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "fastapi": "0.141.1",
+      "joblib": "1.5.3"
+    },
+    "official_transport": {
+      "model_sha": "a838d1d1078402450f5f5a887d388da5ea79e00871c5045cbc47364e9acdcf82",
+      "health": 200,
+      "invalid_empty": 422,
+      "http_200": 100,
+      "max_http_vs_direct_abs": 0.0
+    },
+    "official_pred_sha": "f307efb753a18b2bd59d280520825ca73a72594600452989e2b0412c455eb898",
+    "official": {
+      "engines": 100,
+      "rmse": 13.955568745128234,
+      "mae": 10.573300000000001,
+      "phm08": 286.12455818378874,
+      "rmse95": [
+        11.891520248706797,
+        15.911565916127318
+      ],
+      "mae95": [
+        8.915220000000001,
+        12.3697475
+      ]
+    },
+    "reheld_transport": {
+      "model_sha": "647e7d2ca086383f1c67a67c038689e72523b60f5f643e1ce2b7c21373011abf",
+      "health": 200,
+      "invalid_empty": 422,
+      "http_200": 20,
+      "max_http_vs_direct_abs": 0.0
+    },
+    "reheld_pred_sha": "9b7259e421c23be127b1e87fd198dee0e4ce922a08e791de6077b08a779c1195",
+    "holdout": {
+      "engines": 20,
+      "rmse": 36.200564636480465,
+      "mae": 26.982000000000006,
+      "phm08": 997.6788302248558,
+      "rmse95": [
+        23.81420292919044,
+        46.4660105141297
+      ],
+      "mae95": [
+        16.740012499999995,
+        37.716624999999986
+      ]
+    },
+    "age_only": {
+      "engines": 20,
+      "rmse": 40.4110133503232,
+      "mae": 31.4,
+      "phm08": 1491.5694385411812,
+      "rmse95": [
+        28.26145360626307,
+        50.3602273622347
+      ],
+      "mae95": [
+        20.447499999999998,
+        42.7
+      ]
+    },
+    "gbm_minus_median_mae": [
+      -4.418,
+      -11.9584875,
+      2.8107124999999997
+    ]
+  },
+  "locked_bounded": {
+    "protocol_sha": "092a9de39c4a2c6c130d5ea7c9c24a0a44f17103f12d3a97de6388ee9e85b55d",
+    "packages": {
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "fastapi": "0.168.3",
+      "joblib": "1.6.0"
+    },
+    "official_transport": {
+      "model_sha": "7cd97809fc1b636fd347dd440d7727a10eab5affa33212430a0d3bb1140ebebf",
+      "health": 200,
+      "invalid_empty": 422,
+      "http_200": 100,
+      "max_http_vs_direct_abs": 0.0
+    },
+    "official_pred_sha": "eab9686ce04c80256bc3bb28399f09c102e4714ba95f8b2b36985c495db161dc",
+    "official": {
+      "engines": 100,
+      "rmse": 13.511544101249124,
+      "mae": 10.1368,
+      "phm08": 255.99605309304408,
+      "rmse95": [
+        11.406569892915503,
+        15.503144585785721
+      ],
+      "mae95": [
+        8.494402500000001,
+        11.900025
+      ]
+    },
+    "reheld_transport": {
+      "model_sha": "907280f19c5a6f75b09392428b75f16534a5050b5fb7d8d7960f9c07c65933be",
+      "health": 200,
+      "invalid_empty": 422,
+      "http_200": 20,
+      "max_http_vs_direct_abs": 0.0
+    },
+    "reheld_pred_sha": "b47e4a88609f0665aeceb44fca4e337bc3187b533cb526761c5b20e678046e7e",
+    "holdout": {
+      "engines": 20,
+      "rmse": 36.7484366334134,
+      "mae": 27.182499999999994,
+      "phm08": 1125.296692888849,
+      "rmse95": [
+        24.205797771454815,
+        47.45191002562184
+      ],
+      "mae95": [
+        16.7562125,
+        38.05497499999999
+      ]
+    },
+    "age_only": {
+      "engines": 20,
+      "rmse": 40.4110133503232,
+      "mae": 31.4,
+      "phm08": 1491.5694385411812,
+      "rmse95": [
+        28.26145360626307,
+        50.3602273622347
+      ],
+      "mae95": [
+        20.447499999999998,
+        42.7
+      ]
+    },
+    "gbm_minus_median_mae": [
+      -4.217500000000002,
+      -11.942775000000003,
+      3.21392499999999
+    ]
+  },
+  "feature_equivalence": "Supplemental bounded run evaluated independently per-window computations in contiguous batches of 64. Found exact numpy.array_equal across 256 x 84 features each training split versus baseline, not exhaustive equality testing; never changed model inputs, labels, or hyperparameters. Underlying direct and in-process HTTP TestClient used same rounded serving function. Not a network deployment or failover test.",
+  "early_history": "20 whole engines sampled mechanically from official TRAINING partition, excluded from this training run; public corpus as a whole is not novel. 65\u2013114 prefix cycles, untouched labels until frozen predictions; paired two-sided percentile bootstrap, 2,000, with replacement across engines. No statistically established gain over age-only on this small slice.",
+  "independent_normalizer_contamination_probe": {
+    "fixture_units": 12,
+    "validation_units": [
+      1,
+      3,
+      9
+    ],
+    "heldout_perturbation": "s2 offset 10000 on validation engines only",
+    "fit_tensor_shape": [
+      72,
+      3,
+      14
+    ],
+    "changed_fit_coordinates": 216,
+    "max_absolute_difference": 2.81000328,
+    "target_at_last_cycle_all_twelve": 0
+  },
+  "baseline_rubric": {
+    "architecture": 8.6,
+    "technical": 8.7,
+    "production": 7.65,
+    "documentation": 9.05,
+    "impact": 7.75,
+    "score": 8.375
+  },
+  "remaining": [
+    "Fix validation-only normalizer leakage, prove fold-level stability.",
+    "Ensure actual no-model readiness and bounded serving, artifact provenance, monitoring, rollback and verified candidate CI.",
+    "No physical engine validation; external domain/OOD generalization and calibrated predictive uncertainty unestablished."
+  ]
+}

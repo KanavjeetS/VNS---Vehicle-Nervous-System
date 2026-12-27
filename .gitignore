@@ -73,3 +73,8 @@ dist/
 
 # Trained models
 artifacts/
+
+# Local virtual-car streams and producer checkpoints
+*.checkpoint.json
+*.checkpoint.json.lock
+virtual-car.sqlite3*

@@ -15,9 +15,10 @@ from typing import Any
 import numpy as np
 
 from vns.data import INFORMATIVE_SENSORS, OPERATING_CONDITIONS, SUBSETS, load_subset
+from vns.download import EXPECTED_SHA256, sha256_file
 from vns.metrics import nasa_score, rmse
 from vns.models.baselines import GbmConfig, LastCycleRidge, WindowStatsGbm
-from vns.models.cnn import CnnConfig, CnnRegressor
+from vns.models.config import CnnConfig
 from vns.preprocess import ConditionNormalizer, add_rul_labels
 from vns.windowing import make_last_windows, make_training_windows
 
@@ -36,6 +37,17 @@ class ExperimentConfig:
 
 
 @dataclass
+class CnnPartition:
+    x_fit: np.ndarray
+    y_fit: np.ndarray
+    x_val: np.ndarray
+    y_val: np.ndarray
+    x_test: np.ndarray
+    fit_ids: np.ndarray
+    val_ids: np.ndarray
+
+
+@dataclass
 class PreparedSubset:
     name: str
     x_train: np.ndarray
@@ -43,24 +55,57 @@ class PreparedSubset:
     train_units: np.ndarray
     x_test: np.ndarray
     y_test: np.ndarray
+    cnn: CnnPartition
 
 
 def prepare(data_dir: Path, subset: str, cfg: ExperimentConfig) -> PreparedSubset:
     raw = load_subset(data_dir, subset)
     train = add_rul_labels(raw.train, cap=cfg.rul_cap)
-    normalizer = ConditionNormalizer(INFORMATIVE_SENSORS, n_conditions=OPERATING_CONDITIONS[subset])
-    train = normalizer.fit_transform(train)
-    test = normalizer.transform(raw.test)
-    x_train, y_train, units = make_training_windows(train, INFORMATIVE_SENSORS, cfg.window)
-    x_test, _ = make_last_windows(test, INFORMATIVE_SENSORS, cfg.window)
-    return PreparedSubset(subset, x_train, y_train, units, x_test, raw.test_rul)
+    # Keep the fixed-hyperparameter baselines on the original full-training protocol.
+    n_conditions = OPERATING_CONDITIONS[subset]
+    baseline_norm = ConditionNormalizer(INFORMATIVE_SENSORS, n_conditions=n_conditions)
+    x_train, y_train, units = make_training_windows(
+        baseline_norm.fit_transform(train), INFORMATIVE_SENSORS, cfg.window
+    )
+    x_test, _ = make_last_windows(
+        baseline_norm.transform(raw.test), INFORMATIVE_SENSORS, cfg.window
+    )
+
+    # Split eligible *raw* engines before fitting any CNN preprocessing. A validation engine
+    # must not influence centroids, sensor scales, model updates or training windows.
+    eligible = np.unique(units)
+    fit_mask, val_mask = split_units(eligible, cfg.val_fraction, cfg.split_seed)
+    fit_ids, val_ids = eligible[fit_mask], eligible[val_mask]
+    fit_rows = train.loc[train["unit"].isin(fit_ids)]
+    val_rows = train.loc[train["unit"].isin(val_ids)]
+    cnn_norm = ConditionNormalizer(INFORMATIVE_SENSORS, n_conditions=n_conditions)
+    x_fit, y_fit, _ = make_training_windows(
+        cnn_norm.fit_transform(fit_rows), INFORMATIVE_SENSORS, cfg.window
+    )
+    x_val, y_val, _ = make_training_windows(
+        cnn_norm.transform(val_rows), INFORMATIVE_SENSORS, cfg.window
+    )
+    x_cnn_test, _ = make_last_windows(cnn_norm.transform(raw.test), INFORMATIVE_SENSORS, cfg.window)
+    return PreparedSubset(
+        subset,
+        x_train,
+        y_train,
+        units,
+        x_test,
+        raw.test_rul,
+        CnnPartition(x_fit, y_fit, x_val, y_val, x_cnn_test, fit_ids, val_ids),
+    )
 
 
 def split_units(units: np.ndarray, fraction: float, seed: int) -> tuple[np.ndarray, np.ndarray]:
-    """Boolean masks (train, val) that hold out whole engines, never single windows."""
+    """Boolean masks for disjoint, nonempty engine groups; never split individual windows."""
+    if not 0 < fraction < 1:
+        raise ValueError("validation fraction must be strictly between 0 and 1")
     unique = np.unique(units)
+    if len(unique) < 2:
+        raise ValueError("at least two engines with a complete training window are required")
     rng = np.random.default_rng(seed)
-    n_val = max(1, round(len(unique) * fraction))
+    n_val = min(len(unique) - 1, max(1, round(len(unique) * fraction)))
     val_units = rng.choice(unique, size=n_val, replace=False)
     val_mask = np.isin(units, val_units)
     return ~val_mask, val_mask
@@ -99,21 +144,30 @@ def run_subset(
     }
     log(f"[{data.name}] gbm    {out['models']['gbm_window_stats']}")
 
-    fit_mask, val_mask = split_units(data.train_units, cfg.val_fraction, cfg.split_seed)
+    from vns.models.cnn import CnnRegressor
+
+    part = data.cnn
+    out["cnn_engine_split"] = {
+        "preprocessing_fit": "fit_engines_only",
+        "fit_ids": part.fit_ids.tolist(),
+        "validation_ids": part.val_ids.tolist(),
+        "n_fit_windows": len(part.x_fit),
+        "n_validation_windows": len(part.x_val),
+    }
     runs = []
     for seed in cfg.cnn_seeds:
         t0 = time.perf_counter()
         model = CnnRegressor(cfg.cnn, seed=seed).fit(
-            data.x_train[fit_mask],
-            data.y_train[fit_mask],
-            data.x_train[val_mask],
-            data.y_train[val_mask],
+            part.x_fit,
+            part.y_fit,
+            part.x_val,
+            part.y_val,
         )
         if model.result is None:  # pragma: no cover - fit always sets it
             raise RuntimeError("CNN training produced no result")
         run = {
             "seed": seed,
-            **_score(data.y_test, model.predict(data.x_test)),
+            **_score(data.y_test, model.predict(part.x_test)),
             "best_epoch": model.result.best_epoch,
             "epochs_run": model.result.epochs_run,
             "val_rmse": round(model.result.best_val_rmse, 3),
@@ -150,17 +204,26 @@ def run(
 ) -> dict[str, Any]:
     started = time.perf_counter()
     results: dict[str, Any] = {
+        "protocol_version": "engine-isolated-v2",
         "config": asdict(cfg),
         "environment": environment(),
         "protocol": (
             "Train on train_FD00x with RUL labels capped at rul_cap; score one prediction per "
             "test engine (window ending at its last cycle) against the official uncapped "
-            "RUL_FD00x ground truth. CNN early stopping uses held-out training engines only."
+            "RUL_FD00x ground truth. CNN preprocessing is fitted on fit engines only; "
+            "validation engines are used for early stopping only."
         ),
         "subsets": {},
     }
     for subset in cfg.subsets:
-        results["subsets"][subset] = run_subset(prepare(data_dir, subset, cfg), cfg, log)
+        filenames = [f"{part}_{subset}.txt" for part in ("train", "test", "RUL")]
+        digests = {name: sha256_file(data_dir / name) for name in filenames}
+        subresult = run_subset(prepare(data_dir, subset, cfg), cfg, log)
+        subresult["data_provenance"] = {
+            "sha256": digests,
+            "pinned_files_match": all(EXPECTED_SHA256.get(k) == v for k, v in digests.items()),
+        }
+        results["subsets"][subset] = subresult
     results["total_seconds"] = round(time.perf_counter() - started, 1)
     return results
 
@@ -195,6 +258,9 @@ def to_markdown(results: dict[str, Any]) -> str:
     lines += [
         "",
         "## Settings",
+        "",
+        "Protocol: "
+        + results.get("protocol_version", "legacy-v1 (CNN normalizer included validation engines)"),
         "",
         f"- Window {cfg['window']} cycles; RUL labels capped at {cfg['rul_cap']}; "
         "14 informative sensors (s2, s3, s4, s7, s8, s9, s11, s12, s13, s14, s15, s17, s20, s21).",

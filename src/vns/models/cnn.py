@@ -10,34 +10,16 @@ validation engines (never the test set): the ReLU variant overfitted within ~10 
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
-from typing import Any
+from dataclasses import dataclass
 
 import jax
 import jax.numpy as jnp
 import numpy as np
 import optax
 
+from vns.models.config import CnnConfig as CnnConfig
+
 Params = dict[str, jax.Array]
-
-
-@dataclass(frozen=True)
-class CnnConfig:
-    """Architecture and optimisation settings. Defaults are the ones used for the results."""
-
-    channels: tuple[int, ...] = (10, 10, 10, 10, 1)
-    kernel_sizes: tuple[int, ...] = (10, 10, 10, 10, 3)
-    activation: str = "tanh"  # conv activation: "tanh" or "relu"
-    hidden: int = 100
-    dropout: float = 0.5
-    learning_rate: float = 1e-3
-    batch_size: int = 512
-    max_epochs: int = 100
-    patience: int = 20
-    rul_cap: float = 125.0
-
-    def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
 
 
 def init_params(key: jax.Array, window: int, n_features: int, cfg: CnnConfig) -> Params:

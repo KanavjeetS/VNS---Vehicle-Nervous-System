@@ -1,0 +1,45 @@
+{
+  "scope": "one generic synthetic car; authored fixture; loopback only",
+  "simulator": "generic-car-twin-v1",
+  "recipe": "generic-car-virtual-rules-v1",
+  "vehicle_id": "car-demo",
+  "target_period_seconds": 1.0,
+  "virtual_period_ms": 1000,
+  "observed_wall_interval_seconds_min": 1.0,
+  "observed_wall_interval_seconds_max": 1.001,
+  "observed_request_latency_ms_max": 14.595,
+  "process_generations": 2,
+  "persisted_state_equal_after_restart": true,
+  "sequence_contiguous_after_retry_and_disconnect": true,
+  "negative_controls": [
+    "duplicate 200",
+    "gap 409",
+    "invalid 422",
+    "incomplete body disconnected"
+  ],
+  "metrics": {
+    "vehicle_id": "car-demo",
+    "accepted": 23,
+    "duplicates": 1,
+    "conflicts": 0,
+    "gaps": 1
+  },
+  "authored_scenario_observations": {
+    "normal": {
+      "nominal": 5
+    },
+    "heating": {
+      "nominal": 2,
+      "review_simulated_anomaly": 6
+    },
+    "recovery": {
+      "review_simulated_anomaly": 1,
+      "nominal": 5
+    },
+    "voltage_sag": {
+      "review_simulated_anomaly": 4
+    }
+  },
+  "field_validation": false,
+  "calibrated_probability": null
+}

@@ -10,9 +10,6 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from vns import download as dl
-from vns.data import load_subset
-from vns.experiment import ExperimentConfig, parse_subsets, run, save, to_markdown
-from vns.inference import RulPredictor
 
 DEFAULT_DATA_DIR = Path("data/raw")
 
@@ -34,9 +31,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p_eval = sub.add_parser("evaluate", help="train all models and score the official test sets")
     p_eval.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     p_eval.add_argument("--out", type=Path, default=Path("results"))
-    p_eval.add_argument("--subsets", nargs="+", default=list(ExperimentConfig().subsets))
-    p_eval.add_argument("--seeds", nargs="+", type=int, default=list(ExperimentConfig().cnn_seeds))
-    p_eval.add_argument("--max-epochs", type=int, default=ExperimentConfig().cnn.max_epochs)
+    p_eval.add_argument("--subsets", nargs="+")
+    p_eval.add_argument("--seeds", nargs="+", type=int)
+    p_eval.add_argument("--max-epochs", type=int)
     p_eval.add_argument(
         "--skip-verify", action="store_true", help="do not check data checksums first"
     )
@@ -66,25 +63,36 @@ def main(argv: Sequence[str] | None = None) -> int:
             dl.verify(args.data_dir)
             print(f"all {len(dl.EXPECTED_SHA256)} files match their SHA-256 checksums")
         elif args.command == "evaluate":
+            from vns.experiment import ExperimentConfig, parse_subsets, run, save
+
             if not args.skip_verify:
                 dl.verify(args.data_dir)
             base = ExperimentConfig()
             cfg = dataclasses.replace(
                 base,
-                subsets=parse_subsets(args.subsets),
-                cnn_seeds=tuple(args.seeds),
-                cnn=dataclasses.replace(base.cnn, max_epochs=args.max_epochs),
+                subsets=parse_subsets(args.subsets) if args.subsets else base.subsets,
+                cnn_seeds=tuple(args.seeds) if args.seeds else base.cnn_seeds,
+                cnn=(
+                    dataclasses.replace(base.cnn, max_epochs=args.max_epochs)
+                    if args.max_epochs is not None
+                    else base.cnn
+                ),
             )
             results = run(args.data_dir, cfg)
             save(results, args.out)
             print(f"wrote {args.out / 'results.json'} and {args.out / 'RESULTS.md'}")
         elif args.command == "report":
+            from vns.experiment import to_markdown
+
             results = json.loads(args.results.read_text())
             target = args.results.with_name("RESULTS.md")
             target.write_text(to_markdown(results))
             print(f"wrote {target}")
         elif args.command == "train-model":
-            (subset,) = parse_subsets([args.subset])
+            from vns.data import load_subset
+            from vns.inference import RulPredictor
+
+            subset = args.subset.upper()
             predictor = RulPredictor.train(load_subset(args.data_dir, subset).train, subset)
             digest = predictor.save(args.out)
             print(f"wrote {args.out} (sha256 {digest[:12]}...)")

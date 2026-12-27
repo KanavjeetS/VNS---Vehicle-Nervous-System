@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VNS · Car telemetry</title><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script>
+</head>
+<body>
+<header class="mast"><div class="mastinner"><strong class="brand">VNS <b>/</b> LAB</strong><span>ENGINEERING INSTRUMENTS <i>01</i></span></div></header>
+<main>
+<div class="eyebrow"><span class="marker"></span> VIRTUAL CAR LAB <span class="spacer">/</span> OBSERVATION</div>
+<h1>Car telemetry</h1><p class="sub">Live readings from a simulated passenger car. Read-only. No physical vehicle is connected.</p>
+<section class="status" aria-label="Stream information">
+  <label>VEHICLE<input id="vehicle" value="car-demo" maxlength="32" aria-label="Virtual vehicle identifier" autocomplete="off" spellcheck="false"></label>
+  <div><small>STREAM</small><strong id="state" role="status">Waiting</strong></div>
+  <div><small>FRAME</small><strong id="sequence">—</strong></div>
+  <div><small>SIMULATION TIME</small><strong id="timestamp">—</strong></div>
+</section>
+<section aria-label="Latest sensor values"><div class="sectionhead"><h2>Current readings</h2><span id="observation">NO FRAME YET</span></div>
+<div class="cards" id="cards"></div></section>
+<section class="trend"><div class="sectionhead"><h2>Temperature trace</h2><span id="range">RECENT FRAMES</span></div>
+<p id="chartdesc">Waiting for consecutive frames.</p><svg id="chart" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-labelledby="chartdesc"><polyline id="line" points="" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></section>
+<section class="diag"><div class="sectionhead"><h2>Diagnostic evidence</h2><span>MODEL OUTPUT</span></div><div id="diagnostics" aria-live="polite">No diagnostic frame received.</div></section>
+<footer>Research simulation only. Diagnostic flags describe the configured virtual model; they do not establish roadworthiness or maintenance needs.</footer>
+</main></body></html>
